@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# private kit source — never committed; vendor/ipe_web_kit.lock is the pin
+vendor/ipe_web_kit/
+vendor/_kit_src/
+.tmpwork/

@@ -1,0 +1,28 @@
+# Rallydot
+
+> Rallydot is a pixel-art beach volleyball arcade game for iOS and Android, now in development. Play quick side-view rallies for free, or open the top-view Pro Court.
+
+Rallydot is a single-player mobile game by ipe() (https://ipe.rest/). It is in development and has NOT been released: no store page, release date or final price exists yet. This site is the game's home page.
+
+## Key facts
+
+- Pixel-art beach volleyball arcade for iOS and Android.
+- Free side-view rallies; the top-view Pro Court is a one-time $1.99 unlock.
+- Perfect touches build a multiplier up to ×5.
+- Chiptune sound and generous screen feel, with a motion-reduction option.
+- Single-player, plays offline, no ads and no accounts.
+
+## Pages
+
+- [Home](https://rallydot.ipe.rest/): A pixel beach volleyball arcade. Side-view rallies are free to play; the top-view Pro Court is a one-time unlock. No ads.
+- [Privacy Policy](https://rallydot.ipe.rest/privacy/)
+- [Terms of Use](https://rallydot.ipe.rest/terms/)
+- [Contact](https://rallydot.ipe.rest/contact/)
+
+## Languages
+
+The site is available in 12 languages (English and Korean are written by hand, the others are AI translations): English, 한국어, 日本語, 繁體中文, Español, Português (Brasil), Français, Deutsch, Bahasa Indonesia, ไทย, Tiếng Việt, Türkçe. Each language lives under /<code>/ (English at the root).
+
+## Contact and operator
+
+Davy Kim (ipe Studio) — ipe.haven@gmail.com

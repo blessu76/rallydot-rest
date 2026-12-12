@@ -1,0 +1,164 @@
+import json
+import re
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from helpers import REPO
+import build_site as bs
+import check_sitemap as cs
+
+
+class SiteTests(unittest.TestCase):
+    def test_games_json_drives_names(self):
+        g = json.loads((REPO / "games.json").read_text(encoding="utf-8"))
+        self.assertEqual(bs.DOMAIN, g["domain"])
+        self.assertEqual((REPO / "CNAME").read_text().strip(), g["domain"])
+
+    def test_all_languages_complete(self):
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        self.assertEqual(set(ctx.langs), set(bs.LANGS))
+
+    def test_build_has_required_files(self):
+        ctx = bs.make_ctx(REPO, require_all=True)[0]
+        files = bs.build_all(ctx)
+        for want in ("index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt"):
+            self.assertIn(want, files)
+        for l in ctx.langs:
+            self.assertIn((bs.lp(l).lstrip("/") + "/" if l != "en" else "") + "index.html".lstrip("/") or "index.html", files)
+            for slug in bs.PAGE_SLUGS:
+                rel = bs.path_page(l, slug).lstrip("/") + "index.html"
+                self.assertIn(rel, files, "%s/%s" % (l, slug))
+
+    def test_every_page_lists_all_hreflang(self):
+        ctx = bs.make_ctx(REPO)[0]
+        files = bs.build_all(ctx)
+        h = files["index.html"]
+        for l in ctx.langs:
+            self.assertIn('hreflang="%s"' % l, h, l)
+        self.assertIn('hreflang="x-default"', h)
+
+    def test_translated_pages_point_to_original(self):
+        ctx = bs.make_ctx(REPO)[0]
+        files = bs.build_all(ctx)
+        jp = files["ja/privacy/index.html"]
+        self.assertIn("ai-note", jp)
+        self.assertIn(bs.path_page("en", "privacy"), jp)
+
+    def test_no_forbidden_text_in_output(self):
+        ctx = bs.make_ctx(REPO)[0]
+        for rel, text in bs.build_all(ctx).items():
+            for bad in bs.FORBIDDEN:
+                self.assertNotIn(bad, text, "%s leaked %r" % (rel, bad))
+
+    def test_sitemap_is_consistent(self):
+        errs, urls = cs.check(REPO)
+        self.assertEqual(errs, [])
+        self.assertTrue(urls)
+
+    def test_journal_lists_built_and_noindex_while_empty(self):
+        ctx = bs.make_ctx(REPO)[0]
+        files = bs.build_all(ctx)
+        for l in ("en", "ko"):
+            rel = bs.path_journal(l).lstrip("/") + "index.html"
+            self.assertIn(rel, files)
+            self.assertIn("noindex", files[rel])
+
+    def test_robots_and_llms(self):
+        ctx = bs.make_ctx(REPO)[0]
+        files = bs.build_all(ctx)
+        self.assertIn("Sitemap: %s/sitemap.xml" % bs.SITE, files["robots.txt"])
+        self.assertIn(bs.NAME, files["llms.txt"])
+
+    def test_unlisted_language_is_simply_not_built(self):
+        # a language folder with no i18n/pages is skipped, not an error
+        tmp = Path(tempfile.mkdtemp(prefix="rd-langs-"))
+        try:
+            for p in REPO.iterdir():
+                if p.name in (".git", "vendor", "__pycache__"):
+                    continue
+                (shutil.copytree if p.is_dir() else shutil.copy2)(p, tmp / p.name)
+            (tmp / "content" / "i18n" / "de.json").unlink()
+            ctx, errs = bs.make_ctx(tmp)
+            self.assertEqual(errs, [])
+            self.assertNotIn("de", ctx.langs)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class HomeScrollTests(unittest.TestCase):
+    """Guard the two narrow widths the owner called out: nothing may opt into a min width."""
+
+    def setUp(self):
+        self.css = (REPO / "assets" / "site.css").read_text(encoding="utf-8")
+
+    def test_no_fixed_min_width_larger_than_viewport(self):
+        # @media (min-width:...) breakpoints are fine; only element min-width could force a page scroll,
+        # and the single wide one (the table) is contained by .table-wrap{overflow-x:auto}
+        for m in re.finditer(r"(?<![\w-])min-width:\s*(\d+)px", self.css):
+            if "@media" in self.css[max(0, m.start() - 12):m.start()]:
+                continue
+            if int(m.group(1)) > 420:
+                self.assertIn("table", self.css[m.start():m.start() + 200],
+                              "min-width %s outside a clipped table could force horizontal scroll" % m.group(1))
+
+    def test_table_clip_allows_all_widths(self):
+        self.assertIn(".table-wrap{overflow-x:auto", self.css.replace(" ", ""))
+
+    def test_generated_pages_responsive(self):
+        # every page must be width=device-width and free of inline fixed pixel widths that
+        # could push past 320px; a table (if ever added) must sit inside .table-wrap
+        ctx = bs.make_ctx(REPO)[0]
+        for rel, text in bs.build_all(ctx).items():
+            if not rel.endswith(".html"):
+                continue
+            self.assertIn('content="width=device-width,initial-scale=1"', text, rel)
+            self.assertNotIn("<table", text.replace(".table-wrap", ""), rel)
+            for m in re.finditer(r"style=[\"'][^\"']*\bwidth:\s*(\d{3,})px", text):
+                self.assertLessEqual(int(m.group(1)), 420, "%s inline width %s" % (rel, m.group(1)))
+
+
+class JournalTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="rd-journal-"))
+        self.jdir = self.tmp / "content" / "journal"
+        self.jdir.mkdir(parents=True)
+        (self.tmp / "games.json").write_text((REPO / "games.json").read_text(encoding="utf-8"), encoding="utf-8")
+        (self.tmp / "CNAME").write_text((REPO / "CNAME").read_text(encoding="utf-8"), encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def post(self, slug, lang, published="2026-12-12T09:00+09:00"):
+        body = "---\ntitle: Note %s\ndescription: A short note about Rallydot.\npublished: %s\n---\nBody text.\n" % (lang, published)
+        (self.jdir / ("%s.%s.md" % (slug, lang))).write_text(body, encoding="utf-8")
+
+    def test_en_ko_pair_is_accepted(self):
+        self.post("hello", "en")
+        self.post("hello", "ko")
+        posts, errs = bs.load_journal(self.tmp)
+        self.assertEqual(errs, [])
+        self.assertEqual(posts[0]["slug"], "hello")
+
+    def test_en_only_post_is_rejected(self):
+        self.post("hello", "en")
+        posts, errs = bs.load_journal(self.tmp)
+        self.assertTrue(any("missing the ko version" in e for e in errs))
+
+    def test_bad_slug_is_rejected(self):
+        self.post("Hello_World", "en")
+        self.post("Hello_World", "ko")
+        posts, errs = bs.load_journal(self.tmp)
+        self.assertTrue(any("slug" in e for e in errs))
+
+    def test_bad_published_time_is_rejected(self):
+        self.post("hello", "en", published="2026-12-12 09:00")
+        self.post("hello", "ko", published="2026-12-12 09:00")
+        posts, errs = bs.load_journal(self.tmp)
+        self.assertTrue(any("published must be" in e for e in errs))
+
+
+if __name__ == "__main__":
+    unittest.main()

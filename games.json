@@ -1,0 +1,19 @@
+{
+  "_note": "The ONE place where the game's name and domain live. Everything else (build_site.py, CNAME check, llms.txt, JSON-LD, sitemap) reads this file.",
+  "id": "rallydot",
+  "foundry": "F-045",
+  "name": "Rallydot",
+  "name_ko": "도트 랠리 배구",
+  "provisional_name": false,
+  "domain": "rallydot.ipe.rest",
+  "genre": "Sports",
+  "platforms": ["iOS", "Android"],
+  "operator": "Davy Kim (ipe Studio)",
+  "email": "ipe.haven@gmail.com",
+  "effective": "2026-12-12",
+  "pages_updated": "2026-12-12",
+  "theme_color": "#38B2F9",
+  "asset_version": "20261212a",
+  "langs": ["en", "ko", "ja", "zh-Hant", "es", "pt-BR", "fr", "de", "id", "th", "vi", "tr"],
+  "main_langs": ["en", "ko"]
+}
