@@ -3,6 +3,7 @@ import re
 import shutil
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 from helpers import REPO
@@ -52,6 +53,40 @@ class SiteTests(unittest.TestCase):
         for rel, text in bs.build_all(ctx).items():
             for bad in bs.FORBIDDEN:
                 self.assertNotIn(bad, text, "%s leaked %r" % (rel, bad))
+
+    def test_head_has_no_css_text_outside_style_or_script(self):
+        class HeadTextParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.in_head = False
+                self.skip_tag = None
+                self.parts = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "head":
+                    self.in_head = True
+                elif self.in_head and tag in ("style", "script"):
+                    self.skip_tag = tag
+
+            def handle_endtag(self, tag):
+                if tag == self.skip_tag:
+                    self.skip_tag = None
+                elif tag == "head":
+                    self.in_head = False
+
+            def handle_data(self, data):
+                if self.in_head and self.skip_tag is None:
+                    self.parts.append(data)
+
+        ctx = bs.make_ctx(REPO)[0]
+        for rel, text in bs.build_all(ctx).items():
+            if not rel.endswith(".html"):
+                continue
+            parser = HeadTextParser()
+            parser.feed(text)
+            with self.subTest(page=rel):
+                self.assertNotRegex("".join(parser.parts), r"\{[^{}]*\}",
+                                    "%s has CSS text outside <style>/<script>" % rel)
 
     def test_sitemap_is_consistent(self):
         errs, urls = cs.check(REPO)

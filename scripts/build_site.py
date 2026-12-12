@@ -421,7 +421,7 @@ def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website",
              '<link rel="apple-touch-icon" href="/assets/icon-180.png">',
              '<link rel="alternate" type="application/rss+xml" title="%s" href="%s">' % (esc(t("journal_feed_title")), esc(path_feed(jl))),
              '<link rel="stylesheet" href="/assets/site.css?v=%s">' % ASSET_V, theme_script(),
-             langswitch.CSS,
+             '<style>%s</style>' % langswitch.CSS,
              '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": graph},
                                                                             ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")]
     switch = langswitch.select_html(lang, lambda l: alt.get(l) or path_home(l), langs=ctx.langs)
