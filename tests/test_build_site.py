@@ -140,6 +140,17 @@ class SiteTests(unittest.TestCase):
                 self.assertNotRegex(text, r"daily-stats.*<b>20</b>")
                 self.assertIn("<small>" + bs.esc(ctx.t(lang, "daily_score")) + "</small>", text)
 
+    def test_scoring_copy_uses_rally_rules_in_every_language(self):
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        for lang in ctx.langs:
+            text = bs.build_home(ctx, lang)[1]
+            with self.subTest(lang=lang):
+                for key in ("score_dig", "score_set", "score_spike", "score_aria"):
+                    self.assertIn(bs.esc(ctx.t(lang, key)), text)
+                self.assertNotIn("+2", text)
+                self.assertNotIn("+3", text)
+
     def test_language_switch_has_no_inline_handler(self):
         ctx = bs.make_ctx(REPO)[0]
         for rel, text in bs.build_all(ctx).items():
