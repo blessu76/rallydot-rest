@@ -90,7 +90,9 @@ KEYS = (
     "nav_home nav_privacy nav_terms nav_contact nav_journal skip lang_label theme_dark theme_light status_badge "
     "ai_note ai_orig crumb_home footer_line home_title home_desc hero_h1 hero_lead hero_note "
     "card1_h card1_p card2_h card2_p card3_h card3_p facts_h fact1 fact2 fact3 fact4 fact5 contact_cta not_found "
-    "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en"
+    "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en "
+    "hero_kicker modes_cta court_aria score_aria score_dig score_set score_spike modes_h modes_intro "
+    "mode_side_tag mode_pro_tag sound_h daily_h daily_p daily_cta daily_started daily_streak daily_goal daily_period pro_cta pro_note"
 ).split()
 # never in public text: local paths, internal tools, secrets
 FORBIDDEN = ("/Users/", "ipe-harness", "ipe-room", "claude.ai/", "AuthKey_", "api_key", "sk-ant", "SLACK_BOT_TOKEN", ".env")
@@ -394,7 +396,7 @@ class Ctx:
                 .replace("{{EMAIL}}", EMAIL).replace("{{EFFECTIVE}}", EFFECTIVE).replace("{{SITE}}", SITE))
 
 
-def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website", noindex=False, hreflang=True, nav=""):
+def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website", noindex=False, hreflang=True, nav="", main_class="wrap"):
     t = lambda k: ctx.t(lang, k)  # noqa: E731
     name, og_loc, direction = LANGS[lang]
     jl = ctx.journal_lang(lang)
@@ -420,35 +422,43 @@ def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website",
              '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
              '<link rel="apple-touch-icon" href="/assets/icon-180.png">',
              '<link rel="alternate" type="application/rss+xml" title="%s" href="%s">' % (esc(t("journal_feed_title")), esc(path_feed(jl))),
-             '<link rel="stylesheet" href="/assets/site.css?v=%s">' % ASSET_V, theme_script(),
              '<style>%s</style>' % langswitch.CSS,
+             '<link rel="stylesheet" href="/assets/site.css?v=%s">' % ASSET_V, theme_script(),
              '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": graph},
                                                                             ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")]
     switch = langswitch.select_html(lang, lambda l: alt.get(l) or path_home(l), langs=ctx.langs)
+    switch = re.sub(r' onchange="[^"]*"', "", switch)
     journal_label = t("nav_journal") if jl == lang else t("journal_en")
-    navlinks = [(path_home(lang), t("nav_home"), "home")] + [(path_page(lang, s), t("nav_" + s), s) for s in PAGE_SLUGS]
-    navlinks.append((path_journal(jl), journal_label, "journal"))
-    nav_html = "".join('<a href="%s"%s%s>%s</a>' % (esc(h), jattr if k == "journal" else "", ' aria-current="page"' if nav == k else "", esc(label))
+    if nav == "home":
+        home = path_home(lang)
+        navlinks = [(home + "#modes", t("card1_h"), ""), (home + "#daily", t("daily_h"), ""),
+                    (path_journal(jl), journal_label, "journal"), (home + "#download", t("card3_h"), "pro")]
+    else:
+        navlinks = [(path_home(lang), t("nav_home"), "home")] + [(path_page(lang, s), t("nav_" + s), s) for s in PAGE_SLUGS]
+        navlinks.append((path_journal(jl), journal_label, "journal"))
+    nav_html = "".join('<a href="%s"%s%s%s>%s</a>' % (esc(h), ' class="nav-play"' if k == "pro" else "",
+                       jattr if k == "journal" else "", ' aria-current="page"' if nav == k else "", esc(label))
                        for h, label, k in navlinks)
     header = ('<header class="site-header"><div class="wrap bar"><a class="brand" href="%s" aria-label="%s">'
-              '<img src="/assets/logo.svg" alt="" width="28" height="28"><span>%s</span></a>'
+              '<span class="brand-mark" aria-hidden="true">R</span><span class="brand-word">RALLYDOT</span></a>'
               '<nav class="nav" aria-label="main">%s</nav><div class="tools">%s'
               '<button class="theme" type="button" aria-label="%s" data-dark="%s" data-light="%s"><span aria-hidden="true">◐</span></button>'
-              '</div></div></header>') % (esc(path_home(lang)), esc(NAME), esc(NAME), nav_html, switch,
+              '</div></div></header>') % (esc(path_home(lang)), esc(NAME), nav_html, switch,
                                          esc(t("theme_dark")), esc(t("theme_dark")), esc(t("theme_light")))
     foot_langs = ('<p class="foot-langs" aria-label="%s">%s</p>' % (esc(t("lang_label")), " ".join(
         '<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (esc(pth), l, l, ' aria-current="true"' if l == lang else "", esc(LANGS[l][0]))
         for l, pth in alt.items()))) if len(alt) > 1 else ""
     foot_links = " · ".join(['<a href="%s">%s</a>' % (esc(path_page(lang, s)), esc(t("nav_" + s))) for s in PAGE_SLUGS] +
                             ['<a href="%s"%s>%s</a>' % (esc(path_journal(jl)), jattr, esc(journal_label))])
-    footer = ('<footer class="site-footer"><div class="wrap"><p class="foot-tag">%s <a href="https://ipe.rest/">ipe.rest</a></p>'
-              '<p class="foot-links">%s</p>%s<p class="foot-small">© 2026 ipe() · %s</p></div></footer>') % (
+    footer = ('<footer class="site-footer"><div class="wrap"><div class="footer-top"><p class="footer-brand">RALLYDOT</p>'
+              '<div class="footer-meta"><p class="foot-tag">%s <a href="https://ipe.rest/">ipe.rest</a></p>'
+              '<p class="foot-links">%s</p></div></div>%s<p class="foot-small">© 2026 ipe Studio · RALLYDOT · %s</p></div></footer>') % (
         esc(t("footer_line")), foot_links, foot_langs, esc(t("status_badge")))
     root_redirect = langswitch.script({"js": "/assets/ipe-lang.js?v=" + langswitch.asset_version()}, redirect=True) if path == "/" else ""
     return ('<!doctype html>\n<!-- %s -->\n<html lang="%s" dir="%s"><head>%s</head><body>'
-            '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s'
+            '<a class="skip" href="#main">%s</a>%s<main id="main" class="%s">%s</main>%s'
             '%s<script src="/assets/site.js?v=%s" defer></script></body></html>\n') % (
-        GEN_MARK, lang, direction, "\n".join(head), esc(t("skip")), header, body, footer, root_redirect, ASSET_V)
+        GEN_MARK, lang, direction, "\n".join(head), esc(t("skip")), header, esc(main_class), body, footer, root_redirect, ASSET_V)
 
 
 def breadcrumb_html(items):
@@ -474,28 +484,137 @@ def game_ld(lang, ctx):
 
 
 # ---------------------------------------------------------------- page builders
+COURT_LIBRARY = '''<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<g id="spiker">
+<path fill="#2F134A" d="M9 0h10v2h3v7h-2v3h-5v2h-5v-2H7V9H5V4h2V2h2z"/>
+<path fill="#E5925F" d="M8 4h11v5h-2v2h-7V9H7V6h1z"/>
+<path fill="#2F134A" d="M7 3h12v3h-7v2H8V7H6V5h1z"/>
+<path fill="#F9F8F7" d="M16 7h2v2h-2z"/>
+<path fill="#2F134A" d="M18 12h4v2h3v-3h2V7h3v7h-2v3h-3v3h-5z"/>
+<path fill="#E5925F" d="M20 13h3v3h2v-2h2V9h1v5h-2v3h-3v2h-3z"/>
+<path fill="#FE1F3D" stroke="#2F134A" stroke-width="1.5" d="M8 12h10l4 5-3 4-3-3v8H7v-8H4v4H1v-5l4-4z"/>
+<path fill="#CF3160" d="M8 21h8v4H8z"/>
+<path fill="#E5925F" stroke="#2F134A" stroke-width="1.5" d="M5 15H2v4H0v7h4v-4h3v-4z"/>
+<path fill="#41447C" stroke="#2F134A" stroke-width="1.5" d="M7 25h10v5h-4v3H9v-3H7z"/>
+<path fill="#E5925F" stroke="#2F134A" stroke-width="1.5" d="M8 31h4v4h5v3H9v-2H6v-3h2zM14 30h4v3h4v4h-5v-2h-3z"/>
+<path fill="#F9F8F7" d="M9 36h8v3H9v-2H6v3H2v-3h4v-1zM18 34h5v4h-2v2h-5v-3h2z"/>
+</g>
+<g id="digger">
+<path fill="#2F134A" d="M7 1h10v2h3v8h-3v3H8v-2H4V5h2V3h1z"/>
+<path fill="#E5925F" d="M7 5h10v6H7z"/>
+<path fill="#2F134A" d="M6 3h11v3H9v2H6z"/>
+<path fill="#F9F8F7" d="M14 7h2v2h-2z"/>
+<path fill="#3271FD" stroke="#2F134A" stroke-width="1.5" d="M6 13h12l4 6-4 3-3-4v9H6v-8H2v-4z"/>
+<path fill="#41447C" d="M7 22h8v4H7z"/>
+<path fill="#E5925F" stroke="#2F134A" stroke-width="1.5" d="M3 15H0v4l9 5 2-3zM18 15h4v4l-9 5-2-3z"/>
+<path fill="#41447C" stroke="#2F134A" stroke-width="1.5" d="M6 26h10v5h-4v3H8v-3H6z"/>
+<path fill="#E5925F" stroke="#2F134A" stroke-width="1.5" d="M7 32h4v6H7zM13 32h4v6h-4z"/>
+<path fill="#F9F8F7" d="M3 38h9v3H3zM13 38h9v3h-5v-2h-4z"/>
+</g>
+<g id="pixel-ball">
+<path fill="#2F134A" d="M-6-11H6v2h4v4h2V7h-2v4H6v2H-6v-2h-4V7h-2V-5h2v-4h4z"/>
+<path fill="#F9EC29" d="M-5-8H5v2h3v4h2V5H8v3H5v2H-5V8h-3V5h-2V-2h2v-4h3z"/>
+<path fill="#F9F8F7" d="M-4-7h5v3h-5zM6-2h3v5H6z"/>
+</g>
+<g id="beach-court">
+<path fill="#6DCAFD" d="M0 0h1280v200H0z"/>
+<path fill="#B0E3FD" d="M0 142h1280v60H0z"/>
+<g fill="#F9F8F7"><path d="M92 61h108v17H92zM113 45h62v16h-62zM194 71h46v11h-46zM940 45h123v20H940zM965 26h65v19h-65zM1063 55h65v13h-65z"/></g>
+<path fill="#2E6BD5" d="M0 196h1280v142H0z"/>
+<path fill="#2085E1" d="M0 218h1280v106H0z"/>
+<path fill="#12CFEB" d="M0 304h1280v36H0z"/>
+<g class="wave" fill="#F9F8F7"><path d="M32 244h94v5h-94zM67 237h42v5H67zM261 280h112v5H261zM301 273h44v5h-44zM1030 248h142v5h-142zM1080 239h52v6h-52zM780 219h85v5h-85z"/></g>
+<path fill="#FED385" d="M0 332h1280v208H0z"/>
+<path fill="#FCBC6D" d="M0 355h1280v185H0z"/>
+<g fill="#F4AA68"><path d="M0 381h182v9H0zM104 404h144v8H104zM1034 374h246v9h-246zM940 408h190v8H940zM38 488h158v9H38zM1062 470h165v9h-165zM442 449h72v7h-72zM734 484h65v8h-65z"/></g>
+<g fill="#AC7146"><path d="M311 430h163v12H311zM327 442h132v7H327zM835 440h177v12H835zM850 452h148v7H850zM633 443h85v8h-85z"/></g>
+<path fill="#F9F8F7" d="M70 515h1140v8H70zM108 514h8v26h-8zM1164 514h8v26h8zM167 480h946v6H167z"/>
+<path fill="#F4AA68" d="M248 535l106-181h9L258 535zM1015 535L912 354h-9l103 181z"/>
+<g stroke="#2F134A" stroke-width="3" fill="none"><path d="M605 260v202M675 260v202M605 282h70M605 302h70M605 322h70M605 342h70M605 362h70M605 382h70M605 402h70M605 422h70M621 270v172M639 270v172M657 270v172"/></g>
+<path fill="#4D2664" stroke="#2F134A" stroke-width="3" d="M596 245h12v226h-12zM672 245h12v226H672z"/>
+<path fill="#F9F8F7" stroke="#2F134A" stroke-width="3" d="M600 255h80v14h-80z"/>
+<g transform="translate(318 300) scale(3.4)"><use href="#spiker"/></g>
+<g transform="translate(850 315) scale(3.2)"><use href="#digger"/></g>
+<g fill="#AC7146"><path d="M624 416h35v5h-35zM632 421h20v4h-20z"/></g>
+<g fill="none" stroke="#2F134A" stroke-width="5" stroke-dasharray="2 16"><path d="M280 305Q640-28 1000 305"/></g>
+<g fill="none" stroke="#F9EC29" stroke-width="2" stroke-dasharray="2 16"><path d="M280 305Q640-28 1000 305"/></g>
+<g class="ball-flight"><use href="#pixel-ball"/></g>
+<g fill="#2F134A"><path d="M208 149h18v4h-18zM226 145h18v4h-18zM1094 126h18v4h-18zM1112 130h18v4h-18z"/></g>
+</g>
+<g id="pro-court">
+<path fill="#B0E3FD" d="M0 0h480v280H0z"/><path fill="#F4AA68" d="M42 14h396v252H42z"/>
+<path fill="#2F134A" d="M65 15h350v250H65z"/><path fill="#D03F36" d="M71 21h338v238H71z"/>
+<g fill="#F9F8F7"><path d="M81 31h318v5H81zM81 244h318v5H81zM81 31h5v218H81zM394 31h5v218h-5zM81 135h318v6H81z"/></g>
+<g stroke="#2F134A" stroke-width="3"><path d="M71 124h338M71 139h338M93 124v17M119 124v17M145 124v17M171 124v17M197 124v17M223 124v17M249 124v17M275 124v17M301 124v17M327 124v17M353 124v17M379 124v17"/></g>
+<g transform="translate(135 176)"><path fill="#AC7146" d="M0 12h42v10H0z"/><path fill="#CF3160" stroke="#2F134A" stroke-width="2" d="M3 4h34v22H3z"/><path fill="#E5925F" stroke="#2F134A" stroke-width="2" d="M10-9h20V9H10z"/><path fill="#2F134A" d="M10-9h20v7H10z"/></g>
+<g transform="translate(300 68)"><path fill="#AC7146" d="M0 12h42v10H0z"/><path fill="#3271FD" stroke="#2F134A" stroke-width="2" d="M3 4h34v22H3z"/><path fill="#E5925F" stroke="#2F134A" stroke-width="2" d="M10-9h20V9H10z"/><path fill="#2F134A" d="M10-9h20v7H10z"/></g>
+<g transform="translate(245 92) scale(.75)"><use href="#pixel-ball"/></g>
+</g>
+</defs></svg>'''
+
+
 def build_home(ctx, lang):
     t = lambda k: ctx.t(lang, k)  # noqa: E731
-    cards = "".join('<article class="card feat"><h3>%s</h3><p>%s</p></article>' % (esc(t("card%d_h" % i)), esc(t("card%d_p" % i))) for i in (1, 2, 3))
-    facts = "".join("<li>%s</li>" % esc(t("fact%d" % i)) for i in range(1, 6))
-    body = ('<section class="hero"><div class="hero-text"><p class="badge">%s</p><h1>%s</h1><p class="lead">%s</p>'
-            '<p class="actions"><a class="btn" href="%s">%s</a></p><p class="note">%s</p></div>'
-            '<img class="hero-art" src="/assets/hero.svg" alt="" width="640" height="720" fetchpriority="high"></section>'
-            '<section class="section"><div class="grid three">%s</div></section>'
-            '<section class="section facts"><h2>%s</h2><ul>%s</ul></section>') % (
-        esc(t("status_badge")), esc(t("hero_h1")), esc(t("hero_lead")), esc(path_page(lang, "contact")), esc(t("contact_cta")),
-        esc(t("hero_note")), cards, esc(t("facts_h")), facts)
+    v = {k: esc(value) for k, value in ctx.i18n[lang].items()}
+    v.update(home=esc(path_home(lang)), contact=esc(path_page(lang, "contact")),
+             journal=esc(path_journal(ctx.journal_lang(lang))), library=COURT_LIBRARY)
     posts = ctx.posts_in(lang)
     if posts:
-        jcards = "".join(post_card(lang, p, t("journal_more")) for p in posts[:HOME_JOURNAL_CARDS])
-        body += ('<section class="section"><div class="sec-head"><h2>%s</h2>'
-                 '<a class="more" href="%s">%s <span aria-hidden="true">→</span></a></div>'
-                 '<p class="lead">%s</p><div class="grid">%s</div></section>') % (
-            esc(t("journal_h")), esc(path_journal(lang)), esc(t("journal_all")), esc(t("journal_lead")), jcards)
+        v["journal_content"] = '<div class="journal-grid">%s</div>' % "".join(
+            post_card(lang, p, t("journal_more")) for p in posts[:HOME_JOURNAL_CARDS])
+    else:
+        v["journal_content"] = '<div class="journal-empty"><p>%s</p><a class="text-link" href="%s">%s <span aria-hidden="true">→</span></a></div>' % (
+            v["journal_empty"], v["journal"], v["journal_all"])
+    body = '''%(library)s
+<section class="hero b-hero" aria-labelledby="hero-title"><div class="wrap b-hero-grid"><div class="hero-top">
+<p class="eyebrow">%(hero_kicker)s</p>
+<h1 id="hero-title">RALLY<span>DOT</span></h1>
+<p class="hero-lead">%(hero_lead)s</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#modes">%(modes_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a><a class="btn btn-paper" href="#daily">%(daily_h)s</a></div>
+<div class="store-row" aria-label="%(status_badge)s">
+<a class="store-btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h8v2h3v4h2v8h-3v4h-4v-2h-4v2H6v-4H3V9h2V5h3zm0 5v3H6v5h3v2h6v-2h3v-5h-2V8h-2v5h-4V8z"/></svg><span><small>%(status_badge)s · App Store</small><strong>iOS</strong></span></a>
+<a class="store-btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4l13 9-13 9H4z"/><path fill="#F9EC29" d="M8 6v12l8-6z"/></svg><span><small>%(status_badge)s · Google Play</small><strong>Android</strong></span></a>
+</div></div>
+<div class="console" role="group" aria-label="%(court_aria)s">
+<div class="console-bar"><span>RALLYDOT RD-160</span><span><i class="status-led" aria-hidden="true"></i>POWER ON</span></div>
+<div class="crt"><div class="crt-grid">
+<div class="crt-screen"><span class="screen-label">01 / SIDE VIEW</span><svg viewBox="170 125 940 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div>
+<div class="crt-screen"><span class="screen-label">02 / TOP VIEW</span><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div>
+</div></div><div class="console-controls"><span class="dpad" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SELECT YOUR COURT</span><span class="console-buttons" aria-hidden="true"><i></i><i></i></span></div>
+</div></div></section>
+<section class="section score-section" aria-labelledby="score-title"><div class="wrap">
+<div class="section-head"><div><p class="section-kicker">ONE MORE RALLY</p><h2 id="score-title">%(hero_h1)s</h2></div><p class="section-intro">%(card1_p)s</p></div>
+<div class="scoreboard" role="img" aria-label="%(score_aria)s">
+<div class="score-team score-team-a"><span class="score-team-name">TEAM A<br>YOU</span><span class="score-number">12</span></div><div class="score-center"><strong>×5</strong><span>PERFECT CHAIN</span></div><div class="score-team"><span class="score-number">09</span><span class="score-team-name">TEAM B<br>RIVAL</span></div>
+</div><ul class="score-notes"><li><b>DIG</b> %(score_dig)s</li><li><b>SET</b> %(score_set)s</li><li><b>SPIKE</b> %(score_spike)s</li></ul>
+</div></section>
+<section class="section modes" id="modes" aria-labelledby="modes-title"><div class="wrap">
+<div class="section-head"><div><p class="section-kicker">TWO COURTS · TWO FEELS</p><h2 id="modes-title">%(modes_h)s</h2></div><p class="section-intro">%(modes_intro)s</p></div>
+<div class="mode-grid">
+<article class="mode-card"><div class="mode-art"><svg viewBox="160 125 960 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div><div class="mode-copy"><span class="mode-number">COURT 01</span><h3>%(card1_h)s <small>FREE</small></h3><p>%(card1_p)s</p><span class="mode-tag">%(mode_side_tag)s</span></div></article>
+<article class="mode-card"><div class="mode-art"><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div><div class="mode-copy"><span class="mode-number">COURT 02</span><h3>%(card3_h)s <small>PRO</small></h3><p>%(card3_p)s</p><span class="mode-tag">%(mode_pro_tag)s</span></div></article>
+</div></div></section>
+<section class="section features" aria-labelledby="features-title"><div class="wrap"><div class="section-head"><div><p class="section-kicker">SMALL DOTS · BIG IMPACT</p><h2 id="features-title">%(facts_h)s</h2></div></div>
+<div class="feature-grid">
+<article class="feature-card"><svg class="feature-icon" viewBox="0 0 54 54" aria-hidden="true"><path fill="#2F134A" d="M18 2h18v4h6v8h6v26h-8v8H14v-6H6V16h6V8h6z"/><path fill="#F9EC29" d="M18 9h16v4h6v27H34v4H16v-4h-4V18h6z"/><path fill="#F9F8F7" d="M19 13h9v8h-9z"/></svg><h3>%(card1_h)s</h3><p>%(fact3)s</p></article>
+<article class="feature-card"><svg class="feature-icon" viewBox="0 0 54 54" aria-hidden="true"><path fill="#2F134A" d="M5 5h44v44H5z"/><path fill="#6DCAFD" d="M10 10h34v15H10z"/><path fill="#2085E1" d="M10 25h34v8H10z"/><path fill="#FCBC6D" d="M10 33h34v11H10z"/><path fill="#F9F8F7" d="M14 27h12v3H14zM32 21h8v3h-8z"/></svg><h3>%(card2_h)s</h3><p>%(card2_p)s</p></article>
+<article class="feature-card"><svg class="feature-icon" viewBox="0 0 54 54" aria-hidden="true"><path fill="#2F134A" d="M10 20h9l14-12h7v38h-7L19 35h-9zM43 16h6v22h-6z"/><path fill="#FDD816" d="M15 25h7l14-11v26L22 30h-7z"/><path fill="#FE1F3D" d="M44 22h4v10h-4z"/></svg><h3>%(sound_h)s</h3><p>%(fact4)s</p></article>
+</div></div></section>
+<section class="section daily" id="daily" aria-labelledby="daily-title"><div class="wrap"><div class="daily-card">
+<div class="daily-copy"><p class="section-kicker">TODAY'S RALLY · STAGE 012</p><h2 id="daily-title">%(daily_h)s</h2><p>%(daily_p)s</p>
+<div class="daily-stats"><span><b>20</b>%(daily_streak)s</span><span><b>×5</b>%(daily_goal)s</span><span><b>24H</b>%(daily_period)s</span></div><a class="btn btn-primary" href="%(contact)s">%(daily_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a>
+</div><div class="daily-visual"><small>DAILY HIGH SCORE</small><span class="daily-big">012</span><strong>%(daily_started)s</strong></div>
+</div></div></section>
+<section class="section pro" id="download" aria-labelledby="pro-title"><div class="wrap"><div class="pro-card">
+<div><p class="section-kicker">UNLOCK THE NEXT COURT</p><h2 id="pro-title">%(card3_h)s <span>PRO</span></h2><p>%(fact2)s</p><ul class="pro-list"><li>%(fact1)s</li><li>%(fact3)s</li><li>%(fact5)s</li></ul></div>
+<div class="pro-buy"><span class="price">$1.99</span><a class="btn btn-gold" href="%(contact)s">%(pro_cta)s <span class="btn-arrow" aria-hidden="true">→</span></a><small class="price-note">%(pro_note)s</small></div>
+</div></div></section>
+<section class="section home-journal" aria-labelledby="journal-title"><div class="wrap"><div class="journal-head"><div><p class="section-kicker">FROM THE COURT</p><h2 id="journal-title">%(journal_h)s</h2><p class="section-intro">%(journal_lead)s</p></div><a class="text-link" href="%(journal)s">%(journal_all)s <span aria-hidden="true">→</span></a></div>
+%(journal_content)s</div></section>''' % v
     alt = {l: path_home(l) for l in ctx.langs}
     graph = [ORG, website_ld(lang), game_ld(lang, ctx)]
     return path_home(lang), render(ctx, lang, path=path_home(lang), title=t("home_title"), desc=t("home_desc"), body=body,
-                                   graph=graph, alt=alt, nav="home")
+                                   graph=graph, alt=alt, nav="home", main_class="home-main")
 
 
 def build_page(ctx, lang, slug):
