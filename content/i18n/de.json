@@ -62,5 +62,19 @@
   "daily_goal": "Ziel-Multiplikator",
   "daily_period": "Zeit für die Challenge",
   "pro_cta": "Pro-Pass entdecken",
-  "pro_note": "Nach dem App-Start erhältlich · Ein Kauf, kein Abo"
+  "pro_note": "Nach dem App-Start erhältlich · Ein Kauf, kein Abo",
+  "console_power": "EINGESCHALTET",
+  "console_select": "WÄHLE DEINEN COURT",
+  "section_rally": "NOCH EIN BALLWECHSEL",
+  "section_courts": "ZWEI COURTS · ZWEI SPIELGEFÜHLE",
+  "section_dots": "KLEINE PIXEL · GROSSES SPIELGEFÜHL",
+  "section_daily": "HEUTIGER BALLWECHSEL",
+  "section_pro": "NÄCHSTEN COURT FREISCHALTEN",
+  "section_journal": "VOM COURT",
+  "score_you": "DU",
+  "score_rival": "GEGNER",
+  "score_chain": "PERFEKTE SERIE",
+  "mode_side_price": "GRATIS",
+  "daily_start": "Start-Multiplikator",
+  "daily_score": "BEISPIELPUNKTSTAND"
 }

@@ -92,7 +92,9 @@ KEYS = (
     "card1_h card1_p card2_h card2_p card3_h card3_p facts_h fact1 fact2 fact3 fact4 fact5 contact_cta not_found "
     "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en "
     "hero_kicker modes_cta court_aria score_aria score_dig score_set score_spike modes_h modes_intro "
-    "mode_side_tag mode_pro_tag sound_h daily_h daily_p daily_cta daily_started daily_streak daily_goal daily_period pro_cta pro_note"
+    "mode_side_tag mode_pro_tag sound_h daily_h daily_p daily_cta daily_started daily_streak daily_goal daily_period pro_cta pro_note "
+    "console_power console_select section_rally section_courts section_dots section_daily section_pro section_journal "
+    "score_you score_rival score_chain mode_side_price daily_start daily_score"
 ).split()
 # never in public text: local paths, internal tools, secrets
 FORBIDDEN = ("/Users/", "ipe-harness", "ipe-room", "claude.ai/", "AuthKey_", "api_key", "sk-ant", "SLACK_BOT_TOKEN", ".env")
@@ -576,40 +578,40 @@ def build_home(ctx, lang):
 <a class="store-btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4l13 9-13 9H4z"/><path fill="#F9EC29" d="M8 6v12l8-6z"/></svg><span><small>%(status_badge)s · Google Play</small><strong>Android</strong></span></a>
 </div></div>
 <div class="console" role="group" aria-label="%(court_aria)s">
-<div class="console-bar"><span>RALLYDOT RD-160</span><span><i class="status-led" aria-hidden="true"></i>POWER ON</span></div>
+<div class="console-bar"><span>RALLYDOT RD-160</span><span><i class="status-led" aria-hidden="true"></i>%(console_power)s</span></div>
 <div class="crt"><div class="crt-grid">
-<div class="crt-screen"><span class="screen-label">01 / SIDE VIEW</span><svg viewBox="170 125 940 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div>
-<div class="crt-screen"><span class="screen-label">02 / TOP VIEW</span><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div>
-</div></div><div class="console-controls"><span class="dpad" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SELECT YOUR COURT</span><span class="console-buttons" aria-hidden="true"><i></i><i></i></span></div>
+<div class="crt-screen"><span class="screen-label">01 / %(card1_h)s</span><svg viewBox="170 125 940 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div>
+<div class="crt-screen"><span class="screen-label">02 / %(card3_h)s</span><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div>
+</div></div><div class="console-controls"><span class="dpad" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>%(console_select)s</span><span class="console-buttons" aria-hidden="true"><i></i><i></i></span></div>
 </div></div></section>
 <section class="section score-section" aria-labelledby="score-title"><div class="wrap">
-<div class="section-head"><div><p class="section-kicker">ONE MORE RALLY</p><h2 id="score-title">%(hero_h1)s</h2></div><p class="section-intro">%(card1_p)s</p></div>
+<div class="section-head"><div><p class="section-kicker">01 / %(section_rally)s</p><h2 id="score-title">%(hero_h1)s</h2></div><p class="section-intro">%(card1_p)s</p></div>
 <div class="scoreboard" role="img" aria-label="%(score_aria)s">
-<div class="score-team score-team-a"><span class="score-team-name">TEAM A<br>YOU</span><span class="score-number">12</span></div><div class="score-center"><strong>×5</strong><span>PERFECT CHAIN</span></div><div class="score-team"><span class="score-number">09</span><span class="score-team-name">TEAM B<br>RIVAL</span></div>
-</div><ul class="score-notes"><li><b>DIG</b> %(score_dig)s</li><li><b>SET</b> %(score_set)s</li><li><b>SPIKE</b> %(score_spike)s</li></ul>
+<div class="score-team score-team-a"><span class="score-team-name">A<br>%(score_you)s</span><span class="score-number">12</span></div><div class="score-center"><strong>×5</strong><span>%(score_chain)s</span></div><div class="score-team"><span class="score-number">09</span><span class="score-team-name">B<br>%(score_rival)s</span></div>
+</div><ul class="score-notes"><li>%(score_dig)s</li><li>%(score_set)s</li><li>%(score_spike)s</li></ul>
 </div></section>
 <section class="section modes" id="modes" aria-labelledby="modes-title"><div class="wrap">
-<div class="section-head"><div><p class="section-kicker">TWO COURTS · TWO FEELS</p><h2 id="modes-title">%(modes_h)s</h2></div><p class="section-intro">%(modes_intro)s</p></div>
+<div class="section-head"><div><p class="section-kicker">02 / %(section_courts)s</p><h2 id="modes-title">%(modes_h)s</h2></div><p class="section-intro">%(modes_intro)s</p></div>
 <div class="mode-grid">
-<article class="mode-card"><div class="mode-art"><svg viewBox="160 125 960 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div><div class="mode-copy"><span class="mode-number">COURT 01</span><h3>%(card1_h)s <small>FREE</small></h3><p>%(card1_p)s</p><span class="mode-tag">%(mode_side_tag)s</span></div></article>
-<article class="mode-card"><div class="mode-art"><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div><div class="mode-copy"><span class="mode-number">COURT 02</span><h3>%(card3_h)s <small>PRO</small></h3><p>%(card3_p)s</p><span class="mode-tag">%(mode_pro_tag)s</span></div></article>
+<article class="mode-card"><div class="mode-art"><svg viewBox="160 125 960 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div><div class="mode-copy"><span class="mode-number">01 / %(card1_h)s</span><h3>%(card1_h)s <small>%(mode_side_price)s</small></h3><p>%(card1_p)s</p><span class="mode-tag">%(mode_side_tag)s</span></div></article>
+<article class="mode-card"><div class="mode-art"><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div><div class="mode-copy"><span class="mode-number">02 / %(card3_h)s</span><h3>%(card3_h)s <small>$1.99</small></h3><p>%(card3_p)s</p><span class="mode-tag">%(mode_pro_tag)s</span></div></article>
 </div></div></section>
-<section class="section features" aria-labelledby="features-title"><div class="wrap"><div class="section-head"><div><p class="section-kicker">SMALL DOTS · BIG IMPACT</p><h2 id="features-title">%(facts_h)s</h2></div></div>
+<section class="section features" aria-labelledby="features-title"><div class="wrap"><div class="section-head"><div><p class="section-kicker">03 / %(section_dots)s</p><h2 id="features-title">%(facts_h)s</h2></div></div>
 <div class="feature-grid">
 <article class="feature-card"><svg class="feature-icon" viewBox="0 0 54 54" aria-hidden="true"><path fill="#2F134A" d="M18 2h18v4h6v8h6v26h-8v8H14v-6H6V16h6V8h6z"/><path fill="#F9EC29" d="M18 9h16v4h6v27H34v4H16v-4h-4V18h6z"/><path fill="#F9F8F7" d="M19 13h9v8h-9z"/></svg><h3>%(card1_h)s</h3><p>%(fact3)s</p></article>
 <article class="feature-card"><svg class="feature-icon" viewBox="0 0 54 54" aria-hidden="true"><path fill="#2F134A" d="M5 5h44v44H5z"/><path fill="#6DCAFD" d="M10 10h34v15H10z"/><path fill="#2085E1" d="M10 25h34v8H10z"/><path fill="#FCBC6D" d="M10 33h34v11H10z"/><path fill="#F9F8F7" d="M14 27h12v3H14zM32 21h8v3h-8z"/></svg><h3>%(card2_h)s</h3><p>%(card2_p)s</p></article>
 <article class="feature-card"><svg class="feature-icon" viewBox="0 0 54 54" aria-hidden="true"><path fill="#2F134A" d="M10 20h9l14-12h7v38h-7L19 35h-9zM43 16h6v22h-6z"/><path fill="#FDD816" d="M15 25h7l14-11v26L22 30h-7z"/><path fill="#FE1F3D" d="M44 22h4v10h-4z"/></svg><h3>%(sound_h)s</h3><p>%(fact4)s</p></article>
 </div></div></section>
 <section class="section daily" id="daily" aria-labelledby="daily-title"><div class="wrap"><div class="daily-card">
-<div class="daily-copy"><p class="section-kicker">TODAY'S RALLY · STAGE 012</p><h2 id="daily-title">%(daily_h)s</h2><p>%(daily_p)s</p>
-<div class="daily-stats"><span><b>20</b>%(daily_streak)s</span><span><b>×5</b>%(daily_goal)s</span><span><b>24H</b>%(daily_period)s</span></div><a class="btn btn-primary" href="%(contact)s">%(daily_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a>
-</div><div class="daily-visual"><small>DAILY HIGH SCORE</small><span class="daily-big">012</span><strong>%(daily_started)s</strong></div>
+<div class="daily-copy"><p class="section-kicker">04 / %(section_daily)s</p><h2 id="daily-title">%(daily_h)s</h2><p>%(daily_p)s</p>
+<div class="daily-stats"><span><b>×1</b>%(daily_start)s</span><span><b>×5</b>%(daily_goal)s</span><span><b>24H</b>%(daily_period)s</span></div><a class="btn btn-primary" href="%(contact)s">%(daily_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a>
+</div><div class="daily-visual"><small>%(daily_score)s</small><span class="daily-big">012</span><strong>%(daily_started)s</strong></div>
 </div></div></section>
 <section class="section pro" id="download" aria-labelledby="pro-title"><div class="wrap"><div class="pro-card">
-<div><p class="section-kicker">UNLOCK THE NEXT COURT</p><h2 id="pro-title">%(card3_h)s <span>PRO</span></h2><p>%(fact2)s</p><ul class="pro-list"><li>%(fact1)s</li><li>%(fact3)s</li><li>%(fact5)s</li></ul></div>
+<div><p class="section-kicker">05 / %(section_pro)s</p><h2 id="pro-title">%(card3_h)s <span>PRO</span></h2><p>%(fact2)s</p><ul class="pro-list"><li>%(fact1)s</li><li>%(fact3)s</li><li>%(fact5)s</li></ul></div>
 <div class="pro-buy"><span class="price">$1.99</span><a class="btn btn-gold" href="%(contact)s">%(pro_cta)s <span class="btn-arrow" aria-hidden="true">→</span></a><small class="price-note">%(pro_note)s</small></div>
 </div></div></section>
-<section class="section home-journal" aria-labelledby="journal-title"><div class="wrap"><div class="journal-head"><div><p class="section-kicker">FROM THE COURT</p><h2 id="journal-title">%(journal_h)s</h2><p class="section-intro">%(journal_lead)s</p></div><a class="text-link" href="%(journal)s">%(journal_all)s <span aria-hidden="true">→</span></a></div>
+<section class="section home-journal" aria-labelledby="journal-title"><div class="wrap"><div class="journal-head"><div><p class="section-kicker">06 / %(section_journal)s</p><h2 id="journal-title">%(journal_h)s</h2><p class="section-intro">%(journal_lead)s</p></div><a class="text-link" href="%(journal)s">%(journal_all)s <span aria-hidden="true">→</span></a></div>
 %(journal_content)s</div></section>''' % v
     alt = {l: path_home(l) for l in ctx.langs}
     graph = [ORG, website_ld(lang), game_ld(lang, ctx)]

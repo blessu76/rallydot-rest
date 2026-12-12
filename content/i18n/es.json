@@ -62,5 +62,19 @@
   "daily_goal": "Multiplicador objetivo",
   "daily_period": "Duración del reto",
   "pro_cta": "Explorar el pase Pro",
-  "pro_note": "Disponible tras el lanzamiento · Un pago, sin suscripción"
+  "pro_note": "Disponible tras el lanzamiento · Un pago, sin suscripción",
+  "console_power": "ENCENDIDO",
+  "console_select": "ELIGE TU PISTA",
+  "section_rally": "UN INTERCAMBIO MÁS",
+  "section_courts": "DOS PISTAS · DOS SENSACIONES",
+  "section_dots": "PÍXELES PEQUEÑOS · GRANDES SENSACIONES",
+  "section_daily": "INTERCAMBIO DE HOY",
+  "section_pro": "DESBLOQUEA LA SIGUIENTE PISTA",
+  "section_journal": "DESDE LA PISTA",
+  "score_you": "TÚ",
+  "score_rival": "RIVAL",
+  "score_chain": "CADENA PERFECTA",
+  "mode_side_price": "GRATIS",
+  "daily_start": "Multiplicador inicial",
+  "daily_score": "PUNTUACIÓN DE EJEMPLO"
 }

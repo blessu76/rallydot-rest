@@ -62,5 +62,19 @@
   "daily_goal": "目標倍率",
   "daily_period": "挑戰期間",
   "pro_cta": "查看 Pro 通行證",
-  "pro_note": "App 推出後可購買 · 一次購買，無需訂閱"
+  "pro_note": "App 推出後可購買 · 一次購買，無需訂閱",
+  "console_power": "電源開啟",
+  "console_select": "選擇球場",
+  "section_rally": "再來一球",
+  "section_courts": "兩種球場，兩種手感",
+  "section_dots": "微小像素，痛快打擊",
+  "section_daily": "每日來回挑戰",
+  "section_pro": "解鎖下一座球場",
+  "section_journal": "來自球場",
+  "score_you": "你",
+  "score_rival": "對手",
+  "score_chain": "完美連續來回",
+  "mode_side_price": "免費",
+  "daily_start": "起始倍率",
+  "daily_score": "來回得分範例"
 }

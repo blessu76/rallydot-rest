@@ -62,5 +62,19 @@
   "daily_goal": "目標倍率",
   "daily_period": "挑戦期間",
   "pro_cta": "Proパスを見る",
-  "pro_note": "アプリ配信後に購入可能 · 買い切り、サブスクなし"
+  "pro_note": "アプリ配信後に購入可能 · 買い切り、サブスクなし",
+  "console_power": "電源 ON",
+  "console_select": "コートを選ぶ",
+  "section_rally": "もう1本ラリー",
+  "section_courts": "2つのコート、2つの手応え",
+  "section_dots": "小さなドット、大きな手応え",
+  "section_daily": "毎日のラリー",
+  "section_pro": "次のコートを解放",
+  "section_journal": "コートからの記録",
+  "score_you": "自分",
+  "score_rival": "相手",
+  "score_chain": "パーフェクトラリー",
+  "mode_side_price": "無料",
+  "daily_start": "開始倍率",
+  "daily_score": "ラリーのスコア例"
 }

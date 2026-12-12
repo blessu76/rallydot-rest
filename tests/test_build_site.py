@@ -93,6 +93,44 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(errs, [])
         self.assertTrue(urls)
 
+    def test_retro_copy_is_localized(self):
+        labels = (
+            "console_power", "console_select", "section_rally", "section_courts", "section_dots", "section_daily",
+            "section_pro", "section_journal", "score_you", "score_rival", "score_chain", "mode_side_price", "daily_start", "daily_score",
+        )
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        files = bs.build_all(ctx)
+        for lang in ctx.langs:
+            text = files["index.html" if lang == "en" else lang + "/index.html"]
+            for key in labels:
+                self.assertIn(bs.esc(ctx.t(lang, key)), text, "%s: %s" % (lang, key))
+            if lang != "en":
+                for english in ("POWER ON", "SELECT YOUR COURT", "TEAM A", "TEAM B", "PERFECT CHAIN", "COURT 01", "STAGE 012", "DAILY HIGH SCORE"):
+                    self.assertNotIn(english, text, lang)
+
+    def test_home_copy_matches_game_rules(self):
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        for lang in ctx.langs:
+            text = bs.build_home(ctx, lang)[1]
+            with self.subTest(lang=lang):
+                self.assertIn("<small>$1.99</small>", text)
+                self.assertIn("<b>×1</b>" + bs.esc(ctx.t(lang, "daily_start")), text)
+                self.assertIn("<b>×5</b>" + bs.esc(ctx.t(lang, "daily_goal")), text)
+                self.assertNotRegex(text, r"daily-stats.*<b>20</b>")
+                self.assertIn("<small>" + bs.esc(ctx.t(lang, "daily_score")) + "</small>", text)
+
+    def test_language_switch_has_no_inline_handler(self):
+        ctx = bs.make_ctx(REPO)[0]
+        for rel, text in bs.build_all(ctx).items():
+            if rel.endswith(".html"):
+                self.assertNotIn(" onchange=", text, rel)
+        js = (REPO / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("localStorage.setItem('ipe_lang',o.lang)", js)
+        self.assertIn("location.search", js)
+        self.assertIn("location.hash", js)
+
     def test_journal_lists_built_and_noindex_while_empty(self):
         ctx = bs.make_ctx(REPO)[0]
         files = bs.build_all(ctx)

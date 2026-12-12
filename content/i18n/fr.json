@@ -62,5 +62,19 @@
   "daily_goal": "Multiplicateur visé",
   "daily_period": "Durée du défi",
   "pro_cta": "Découvrir le pass Pro",
-  "pro_note": "Disponible après la sortie · Un achat, sans abonnement"
+  "pro_note": "Disponible après la sortie · Un achat, sans abonnement",
+  "console_power": "ALLUMÉ",
+  "console_select": "CHOISISSEZ VOTRE COURT",
+  "section_rally": "ENCORE UN ÉCHANGE",
+  "section_courts": "DEUX TERRAINS · DEUX SENSATIONS",
+  "section_dots": "PETITS PIXELS · GRANDES SENSATIONS",
+  "section_daily": "ÉCHANGE DU JOUR",
+  "section_pro": "DÉBLOQUEZ LE COURT SUIVANT",
+  "section_journal": "DEPUIS LE COURT",
+  "score_you": "VOUS",
+  "score_rival": "ADVERSAIRE",
+  "score_chain": "SÉRIE PARFAITE",
+  "mode_side_price": "GRATUIT",
+  "daily_start": "Multiplicateur initial",
+  "daily_score": "SCORE D'EXEMPLE"
 }

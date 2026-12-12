@@ -62,5 +62,19 @@
   "daily_goal": "Target multiplier",
   "daily_period": "Challenge window",
   "pro_cta": "Explore the Pro Pass",
-  "pro_note": "Available after the app launches · One purchase, no subscription"
+  "pro_note": "Available after the app launches · One purchase, no subscription",
+  "console_power": "POWER ON",
+  "console_select": "SELECT YOUR COURT",
+  "section_rally": "ONE MORE RALLY",
+  "section_courts": "TWO COURTS · TWO FEELS",
+  "section_dots": "SMALL DOTS · BIG IMPACT",
+  "section_daily": "TODAY'S RALLY",
+  "section_pro": "UNLOCK THE NEXT COURT",
+  "section_journal": "FROM THE COURT",
+  "score_you": "YOU",
+  "score_rival": "RIVAL",
+  "score_chain": "PERFECT CHAIN",
+  "mode_side_price": "FREE",
+  "daily_start": "Starting multiplier",
+  "daily_score": "EXAMPLE RALLY SCORE"
 }
