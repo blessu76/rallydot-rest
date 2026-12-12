@@ -76,5 +76,16 @@
   "score_chain": "PERFEKTE SERIE",
   "mode_side_price": "GRATIS",
   "daily_start": "Start-Multiplikator",
-  "daily_score": "BEISPIELPUNKTSTAND"
+  "daily_score": "BEISPIELPUNKTSTAND",
+  "play_kicker": "So wird gespielt",
+  "play_title": "Rallydot spielen",
+  "play_lead": "Ein Pixel-Volleyballspiel mit schnellen Ballwechseln und zwei Ansichten des Spielfelds.",
+  "play_side_title": "Ballwechsel von der Seite",
+  "play_side_body": "Schlage auf, halte den Ball im Spiel und lass ihn im gegnerischen Feld landen, um 1 Punkt zu erzielen. Beim präzisen Timing eines Schmetterballs erscheint PERFECT.",
+  "play_top_title": "Pro-Court aus der Vogelperspektive",
+  "play_top_body": "Wechsle zur Draufsicht, um das Feld anders zu lesen und jeden Ballwechsel zu spielen.",
+  "play_stores_title": "Demnächst für Mobilgeräte",
+  "play_stores_body": "Rallydot wird für iOS und Android entwickelt. Die Store-Links erscheinen hier, sobald das Spiel verfügbar ist.",
+  "play_coming_soon": "Demnächst verfügbar.",
+  "play_home_link": "Zurück zu Rallydot"
 }

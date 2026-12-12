@@ -76,5 +76,16 @@
   "score_chain": "完美連續來回",
   "mode_side_price": "免費",
   "daily_start": "起始倍率",
-  "daily_score": "來回得分範例"
+  "daily_score": "來回得分範例",
+  "play_kicker": "遊玩方式",
+  "play_title": "開始玩 Rallydot",
+  "play_lead": "以快速來回球和兩種球場視角為特色的像素風排球遊戲。",
+  "play_side_title": "側視角來回球",
+  "play_side_body": "發球並持續接球，讓球落在對方場地即可得 1 分。扣球時機準確會觸發 PERFECT。",
+  "play_top_title": "俯視專業球場",
+  "play_top_body": "從上方俯瞰球場，以不同方式觀察空檔並進行每一回合。",
+  "play_stores_title": "即將登上手機",
+  "play_stores_body": "Rallydot 正為 iOS 與 Android 開發中。遊戲推出後會在此提供商店連結。",
+  "play_coming_soon": "敬請期待。",
+  "play_home_link": "返回 Rallydot"
 }

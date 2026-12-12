@@ -76,5 +76,16 @@
   "score_chain": "パーフェクトラリー",
   "mode_side_price": "無料",
   "daily_start": "開始倍率",
-  "daily_score": "ラリーのスコア例"
+  "daily_score": "ラリーのスコア例",
+  "play_kicker": "遊び方",
+  "play_title": "Rallydotをプレイ",
+  "play_lead": "素早いラリーと2つのコート視点を楽しめる、ピクセルアートのバレーボールゲームです。",
+  "play_side_title": "横視点のラリー",
+  "play_side_body": "サーブしてボールをつなぎ、相手コートにボールを落とすと1点獲得。スパイクのタイミングが正確ならPERFECTになります。",
+  "play_top_title": "俯瞰視点のプロコート",
+  "play_top_body": "コートを上から見て、違った方法で空いた場所を読みながらラリーを楽しめます。",
+  "play_stores_title": "モバイル版は近日公開",
+  "play_stores_body": "RallydotはiOSとAndroid向けに開発中です。配信開始後、ここにストアリンクを掲載します。",
+  "play_coming_soon": "公開までお待ちください。",
+  "play_home_link": "Rallydotのホームへ"
 }

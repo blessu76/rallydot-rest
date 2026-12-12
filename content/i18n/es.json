@@ -76,5 +76,16 @@
   "score_chain": "CADENA PERFECTA",
   "mode_side_price": "GRATIS",
   "daily_start": "Multiplicador inicial",
-  "daily_score": "PUNTUACIÓN DE EJEMPLO"
+  "daily_score": "PUNTUACIÓN DE EJEMPLO",
+  "play_kicker": "Cómo jugar",
+  "play_title": "Juega a Rallydot",
+  "play_lead": "Un juego de voleibol pixelado con intercambios rápidos y dos perspectivas de la cancha.",
+  "play_side_title": "Intercambios de lado",
+  "play_side_body": "Saca, mantén la pelota en juego y haz que caiga en la cancha rival para sumar 1 punto. Un remate con el tiempo preciso consigue PERFECT.",
+  "play_top_title": "Cancha Pro desde arriba",
+  "play_top_body": "Cambia a la vista superior para leer la cancha de otra forma y jugar cada intercambio.",
+  "play_stores_title": "Próximamente en móviles",
+  "play_stores_body": "Rallydot está en desarrollo para iOS y Android. Aquí aparecerán los enlaces a las tiendas cuando esté disponible.",
+  "play_coming_soon": "Disponible próximamente.",
+  "play_home_link": "Volver a Rallydot"
 }

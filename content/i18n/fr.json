@@ -76,5 +76,16 @@
   "score_chain": "SÉRIE PARFAITE",
   "mode_side_price": "GRATUIT",
   "daily_start": "Multiplicateur initial",
-  "daily_score": "SCORE D'EXEMPLE"
+  "daily_score": "SCORE D'EXEMPLE",
+  "play_kicker": "Comment jouer",
+  "play_title": "Jouer à Rallydot",
+  "play_lead": "Un jeu de volley pixel art autour de rallyes rapides et de deux vues du terrain.",
+  "play_side_title": "Rallyes de côté",
+  "play_side_body": "Sers, garde la balle en jeu et fais-la tomber dans le camp adverse pour marquer 1 point. Un smash parfaitement synchronisé déclenche PERFECT.",
+  "play_top_title": "Terrain Pro vu du dessus",
+  "play_top_body": "Passe en vue plongeante pour lire le terrain autrement et jouer chaque rallye.",
+  "play_stores_title": "Bientôt sur mobile",
+  "play_stores_body": "Rallydot est en développement pour iOS et Android. Les liens vers les boutiques seront ajoutés ici à sa sortie.",
+  "play_coming_soon": "Bientôt disponible.",
+  "play_home_link": "Retour à Rallydot"
 }

@@ -76,5 +76,16 @@
   "score_chain": "MÜKEMMEL SERİ",
   "mode_side_price": "ÜCRETSİZ",
   "daily_start": "Başlangıç çarpanı",
-  "daily_score": "ÖRNEK RALLİ SKORU"
+  "daily_score": "ÖRNEK RALLİ SKORU",
+  "play_kicker": "Nasıl oynanır",
+  "play_title": "Rallydot oyna",
+  "play_lead": "Hızlı ralliler ve iki saha görünümü sunan piksel sanatlı bir voleybol oyunu.",
+  "play_side_title": "Yandan görünüm rallileri",
+  "play_side_body": "Servis at, topu oyunda tut ve rakip sahaya düşürerek 1 puan kazan. Zamanlaması doğru smaç PERFECT kazandırır.",
+  "play_top_title": "Yukarıdan görünümlü Pro Saha",
+  "play_top_body": "Sahayı yukarıdan görmek ve her rallide boş alanları farklı şekilde okumak için görünüme geç.",
+  "play_stores_title": "Mobilde yakında",
+  "play_stores_body": "Rallydot, iOS ve Android için geliştiriliyor. Oyun kullanıma sunulduğunda mağaza bağlantıları burada yer alacak.",
+  "play_coming_soon": "Yakında kullanıma sunulacak.",
+  "play_home_link": "Rallydot ana sayfasına dön"
 }

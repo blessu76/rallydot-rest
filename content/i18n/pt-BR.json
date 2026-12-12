@@ -76,5 +76,16 @@
   "score_chain": "SEQUÊNCIA PERFEITA",
   "mode_side_price": "GRÁTIS",
   "daily_start": "Multiplicador inicial",
-  "daily_score": "PLACAR DE EXEMPLO"
+  "daily_score": "PLACAR DE EXEMPLO",
+  "play_kicker": "Como jogar",
+  "play_title": "Jogue Rallydot",
+  "play_lead": "Um jogo de vôlei em pixel art com trocas rápidas e duas perspectivas da quadra.",
+  "play_side_title": "Ralis de lado",
+  "play_side_body": "Saque, mantenha a bola em jogo e faça-a cair na quadra adversária para marcar 1 ponto. Um ataque no tempo certo ganha PERFECT.",
+  "play_top_title": "Quadra Pro vista de cima",
+  "play_top_body": "Mude para a visão superior e leia os espaços da quadra de um jeito diferente a cada rally.",
+  "play_stores_title": "Em breve para celular",
+  "play_stores_body": "Rallydot está em desenvolvimento para iOS e Android. Os links das lojas aparecerão aqui quando o jogo estiver disponível.",
+  "play_coming_soon": "Disponível em breve.",
+  "play_home_link": "Voltar para Rallydot"
 }

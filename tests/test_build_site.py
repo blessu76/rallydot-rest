@@ -33,6 +33,19 @@ class SiteTests(unittest.TestCase):
                 rel = bs.path_page(l, slug).lstrip("/") + "index.html"
                 self.assertIn(rel, files, "%s/%s" % (l, slug))
 
+    def test_play_page_is_generated_for_every_language(self):
+        ctx = bs.make_ctx(REPO, require_all=True)[0]
+        files = bs.build_all(ctx)
+        for lang in ctx.langs:
+            rel = (lang + "/" if lang != "en" else "") + "play/index.html"
+            with self.subTest(lang=lang):
+                self.assertIn(rel, files)
+                self.assertIn(bs.esc(ctx.t(lang, "play_side_title")), files[rel])
+                self.assertIn(bs.esc(ctx.t(lang, "play_top_title")), files[rel])
+                self.assertIn(bs.esc(ctx.t(lang, "play_coming_soon")), files[rel])
+                self.assertIn('href="/"' if lang == "en" else 'href="/%s/"' % lang, files[rel])
+        self.assertIn(bs.SITE + "/play/", bs.build_sitemap(ctx))
+
     def test_every_page_lists_all_hreflang(self):
         ctx = bs.make_ctx(REPO)[0]
         files = bs.build_all(ctx)

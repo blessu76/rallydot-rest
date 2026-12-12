@@ -76,5 +76,16 @@
   "score_chain": "PERFECT CHAIN",
   "mode_side_price": "FREE",
   "daily_start": "Starting multiplier",
-  "daily_score": "EXAMPLE RALLY SCORE"
+  "daily_score": "EXAMPLE RALLY SCORE",
+  "play_kicker": "HOW TO PLAY",
+  "play_title": "Play Rallydot",
+  "play_lead": "A pixel-art volleyball game built around quick rallies and two court views.",
+  "play_side_title": "Side-view rallies",
+  "play_side_body": "Serve, keep the ball in play, and send it down onto the opposing court to score a point. Precise spike timing earns a PERFECT.",
+  "play_top_title": "Top-view Pro Court",
+  "play_top_body": "Switch to a top-down view for a different way to read the court and play each rally.",
+  "play_stores_title": "Coming to mobile",
+  "play_stores_body": "Rallydot is in development for iOS and Android. Store links will appear here when the game is available.",
+  "play_coming_soon": "Available soon.",
+  "play_home_link": "Back to Rallydot"
 }

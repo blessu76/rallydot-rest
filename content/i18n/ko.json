@@ -76,5 +76,16 @@
   "score_chain": "완벽한 랠리",
   "mode_side_price": "무료",
   "daily_start": "시작 배수",
-  "daily_score": "예시 랠리 점수"
+  "daily_score": "예시 랠리 점수",
+  "play_kicker": "게임 방법",
+  "play_title": "랠리닷 플레이하기",
+  "play_lead": "빠른 랠리와 두 가지 코트 시점으로 즐기는 픽셀 배구 게임입니다.",
+  "play_side_title": "옆 시점 랠리",
+  "play_side_body": "서브하고 공을 이어 가며 상대 코트에 공을 떨어뜨리면 1점을 얻습니다. 스파이크 타이밍이 정확하면 PERFECT가 뜹니다.",
+  "play_top_title": "위 시점 프로 코트",
+  "play_top_body": "위에서 코트를 바라보며 다른 방식으로 빈 곳을 읽고 랠리를 이어 가세요.",
+  "play_stores_title": "모바일 출시 예정",
+  "play_stores_body": "Rallydot은 iOS와 Android용으로 개발 중입니다. 게임을 이용할 수 있게 되면 스토어 링크를 여기에 안내합니다.",
+  "play_coming_soon": "출시를 기다려 주세요.",
+  "play_home_link": "랠리닷 홈으로"
 }

@@ -76,5 +76,16 @@
   "score_chain": "CHUỖI HOÀN HẢO",
   "mode_side_price": "MIỄN PHÍ",
   "daily_start": "Hệ số khởi đầu",
-  "daily_score": "ĐIỂM PHA BÓNG MẪU"
+  "daily_score": "ĐIỂM PHA BÓNG MẪU",
+  "play_kicker": "Cách chơi",
+  "play_title": "Chơi Rallydot",
+  "play_lead": "Game bóng chuyền pixel art với những pha bóng nhanh và hai góc nhìn sân đấu.",
+  "play_side_title": "Pha bóng góc ngang",
+  "play_side_body": "Giao bóng, giữ bóng trong cuộc và đưa bóng chạm sân đối thủ để ghi 1 điểm. Đập bóng đúng nhịp sẽ đạt PERFECT.",
+  "play_top_title": "Sân Pro góc nhìn từ trên",
+  "play_top_body": "Chuyển sang góc nhìn từ trên để quan sát khoảng trống và chơi mỗi pha bóng theo cách khác.",
+  "play_stores_title": "Sắp có trên di động",
+  "play_stores_body": "Rallydot đang được phát triển cho iOS và Android. Liên kết cửa hàng sẽ xuất hiện tại đây khi game ra mắt.",
+  "play_coming_soon": "Sắp ra mắt.",
+  "play_home_link": "Quay lại Rallydot"
 }
