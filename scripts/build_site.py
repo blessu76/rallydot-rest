@@ -565,6 +565,7 @@ def build_home(ctx, lang):
     t = lambda k: ctx.t(lang, k)  # noqa: E731
     v = {k: esc(value) for k, value in ctx.i18n[lang].items()}
     v.update(home=esc(path_home(lang)), contact=esc(path_page(lang, "contact")),
+             play=esc(path_page(lang, PLAY_SLUG)),
              journal=esc(path_journal(ctx.journal_lang(lang))), library=COURT_LIBRARY)
     posts = ctx.posts_in(lang)
     if posts:
@@ -610,12 +611,12 @@ def build_home(ctx, lang):
 </div></div></section>
 <section class="section daily" id="daily" aria-labelledby="daily-title"><div class="wrap"><div class="daily-card">
 <div class="daily-copy"><p class="section-kicker">04 / %(section_daily)s</p><h2 id="daily-title">%(daily_h)s</h2><p>%(daily_p)s</p>
-<div class="daily-stats"><span><b>×1</b>%(daily_start)s</span><span><b>×5</b>%(daily_goal)s</span><span><b>24H</b>%(daily_period)s</span></div><a class="btn btn-primary" href="%(contact)s">%(daily_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a>
+<div class="daily-stats"><span><b>×1</b>%(daily_start)s</span><span><b>×5</b>%(daily_goal)s</span><span><b>24H</b>%(daily_period)s</span></div><a class="btn btn-primary" href="%(play)s#daily">%(daily_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a>
 </div><div class="daily-visual"><small>%(daily_score)s</small><span class="daily-big">012</span><strong>%(daily_started)s</strong></div>
 </div></div></section>
 <section class="section pro" id="download" aria-labelledby="pro-title"><div class="wrap"><div class="pro-card">
 <div><p class="section-kicker">05 / %(section_pro)s</p><h2 id="pro-title">%(card3_h)s <span>PRO</span></h2><p>%(fact2)s</p><ul class="pro-list"><li>%(fact1)s</li><li>%(fact3)s</li><li>%(fact5)s</li></ul></div>
-<div class="pro-buy"><span class="price">$1.99</span><a class="btn btn-gold" href="%(contact)s">%(pro_cta)s <span class="btn-arrow" aria-hidden="true">→</span></a><small class="price-note">%(pro_note)s</small></div>
+<div class="pro-buy"><span class="price">$1.99</span><a class="btn btn-gold" href="%(play)s#pro">%(pro_cta)s <span class="btn-arrow" aria-hidden="true">→</span></a><small class="price-note">%(pro_note)s</small></div>
 </div></div></section>
 <section class="section home-journal" aria-labelledby="journal-title"><div class="wrap"><div class="journal-head"><div><p class="section-kicker">06 / %(section_journal)s</p><h2 id="journal-title">%(journal_h)s</h2><p class="section-intro">%(journal_lead)s</p></div><a class="text-link" href="%(journal)s">%(journal_all)s <span aria-hidden="true">→</span></a></div>
 %(journal_content)s</div></section>''' % v
@@ -649,10 +650,14 @@ def build_play(ctx, lang):
     path = path_page(lang, PLAY_SLUG)
     alt = {l: path_page(l, PLAY_SLUG) for l in ctx.langs}
     body = ('<article class="prose"><p class="section-kicker">%s</p><h1>%s</h1><p class="lead">%s</p>'
-            '<h2>%s</h2><p>%s</p><h2>%s</h2><p>%s</p><h2>%s</h2><p>%s</p>'
+            '<h2>%s</h2><p>%s</p><h2>%s</h2><p>%s</p>'
+            '<section id="daily"><h2>%s</h2><p>%s</p></section>'
+            '<section id="pro"><h2>%s</h2><p>%s</p></section>'
+            '<h2>%s</h2><p>%s</p>'
             '<p><strong>%s</strong></p><p><a class="btn" href="%s">%s</a></p></article>') % (
         esc(t("kicker")), esc(t("title")), esc(t("lead")), esc(t("side_title")), esc(t("side_body")),
-        esc(t("top_title")), esc(t("top_body")), esc(t("stores_title")), esc(t("stores_body")),
+        esc(t("top_title")), esc(t("top_body")), esc(ctx.t(lang, "daily_h")), esc(ctx.t(lang, "daily_p")),
+        esc(ctx.t(lang, "card3_h")), esc(ctx.t(lang, "card3_p")), esc(t("stores_title")), esc(t("stores_body")),
         esc(t("coming_soon")), esc(path_home(lang)), esc(t("home_link")))
     page_ld = {"@type": "WebPage", "@id": url(path) + "#page", "url": url(path), "name": t("title"),
                "description": t("lead"), "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"}}

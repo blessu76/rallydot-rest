@@ -43,7 +43,13 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(bs.esc(ctx.t(lang, "play_side_title")), files[rel])
                 self.assertIn(bs.esc(ctx.t(lang, "play_top_title")), files[rel])
                 self.assertIn(bs.esc(ctx.t(lang, "play_coming_soon")), files[rel])
+                self.assertIn('id="daily"', files[rel])
+                self.assertIn('id="pro"', files[rel])
                 self.assertIn('href="/"' if lang == "en" else 'href="/%s/"' % lang, files[rel])
+                home = files["index.html" if lang == "en" else lang + "/index.html"]
+                prefix = "" if lang == "en" else "/" + lang
+                self.assertIn('href="%s/play/#daily"' % prefix, home)
+                self.assertIn('href="%s/play/#pro"' % prefix, home)
         self.assertIn(bs.SITE + "/play/", bs.build_sitemap(ctx))
 
     def test_every_page_lists_all_hreflang(self):
