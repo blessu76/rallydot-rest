@@ -115,7 +115,7 @@ class SiteTests(unittest.TestCase):
     def test_retro_copy_is_localized(self):
         labels = (
             "console_power", "console_select", "section_rally", "section_courts", "section_dots", "section_daily",
-            "section_pro", "section_journal", "score_you", "score_rival", "score_chain", "mode_side_price", "daily_start", "daily_score",
+            "section_pro", "section_journal", "score_score", "score_best", "score_chain", "mode_side_price", "daily_start", "daily_score",
         )
         ctx, errs = bs.make_ctx(REPO, require_all=True)
         self.assertEqual(errs, [])
@@ -150,6 +150,42 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(bs.esc(ctx.t(lang, key)), text)
                 self.assertNotIn("+2", text)
                 self.assertNotIn("+3", text)
+
+    def test_perfect_and_ace_match_the_game_rules(self):
+        # Source of truth (foundry style-tokens.md): PERFECT = well-timed DIG (receive),
+        # ACE = a spike the rival cannot return. The judgement letters stay English in every language.
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        for lang in ctx.langs:
+            with self.subTest(lang=lang):
+                dig = ctx.t(lang, "score_dig")
+                self.assertIn("PERFECT", dig, "%s: PERFECT must be tied to the DIG line" % lang)
+                spike = ctx.t(lang, "score_spike")
+                self.assertIn("ACE", spike, "%s: ACE must be tied to the spike line" % lang)
+                for k in ("score_dig", "score_spike", "score_aria", "card1_p", "play_side_body"):
+                    self.assertNotIn("wind", ctx.t(lang, k).lower())
+
+    def test_home_scoreboard_is_arcade_not_head_to_head(self):
+        # This is a solo score-chasing arcade: no YOU/RIVAL team board, but a SCORE/BEST panel.
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        for lang in ctx.langs:
+            text = bs.build_home(ctx, lang)[1]
+            with self.subTest(lang=lang):
+                self.assertIn(bs.esc(ctx.t(lang, "score_score")), text)
+                self.assertIn(bs.esc(ctx.t(lang, "score_best")), text)
+                self.assertNotRegex(text, r"scoreboard.*\b12\b", "no 12 : 09 head-to-head board")
+
+    def test_daily_copy_has_no_wind_and_announces_coming_soon(self):
+        # The game has no wind mechanic; 'Today's rally' is one rally a day, same serve pattern for all,
+        # and the site is pre-release so the daily reads as "coming soon".
+        ctx, errs = bs.make_ctx(REPO, require_all=True)
+        self.assertEqual(errs, [])
+        for lang in ctx.langs:
+            daily = ctx.t(lang, "daily_p")
+            with self.subTest(lang=lang):
+                self.assertNotIn("wind", daily.lower() if lang == "en" else daily)
+                self.assertIn(bs.esc(ctx.t(lang, "daily_started")), bs.build_home(ctx, lang)[1])
 
     def test_language_switch_has_no_inline_handler(self):
         ctx = bs.make_ctx(REPO)[0]

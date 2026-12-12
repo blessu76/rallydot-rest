@@ -8,7 +8,7 @@ Rallydot is a single-player mobile game by ipe() (https://ipe.rest/). It is in d
 
 - Pixel-art beach volleyball arcade for iOS and Android.
 - Free side-view rallies; the top-view Pro Court is a one-time $1.99 unlock.
-- Perfect touches build a multiplier up to ×5.
+- PERFECT digs and ACE spikes build a multiplier up to ×5.
 - Chiptune sound and generous screen feel, with a motion-reduction option.
 - Single-player, plays offline, no ads and no accounts.
 

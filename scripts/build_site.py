@@ -93,9 +93,9 @@ KEYS = (
     "card1_h card1_p card2_h card2_p card3_h card3_p facts_h fact1 fact2 fact3 fact4 fact5 contact_cta not_found "
     "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en "
     "hero_kicker modes_cta court_aria score_aria score_dig score_set score_spike modes_h modes_intro "
-    "mode_side_tag mode_pro_tag sound_h daily_h daily_p daily_cta daily_started daily_streak daily_goal daily_period pro_cta pro_note "
+    "mode_side_tag mode_pro_tag sound_h daily_h daily_p daily_cta daily_started daily_goal daily_period pro_cta pro_note "
     "console_power console_select section_rally section_courts section_dots section_daily section_pro section_journal "
-    "score_you score_rival score_chain mode_side_price daily_start daily_score "
+    "score_score score_best score_chain mode_side_price daily_start daily_score "
     "play_kicker play_title play_lead play_side_title play_side_body play_top_title play_top_body "
     "play_stores_title play_stores_body play_coming_soon play_home_link"
 ).split()
@@ -594,7 +594,7 @@ def build_home(ctx, lang):
 <section class="section score-section" aria-labelledby="score-title"><div class="wrap">
 <div class="section-head"><div><p class="section-kicker">01 / %(section_rally)s</p><h2 id="score-title">%(hero_h1)s</h2></div><p class="section-intro">%(card1_p)s</p></div>
 <div class="scoreboard" role="img" aria-label="%(score_aria)s">
-<div class="score-team score-team-a"><span class="score-team-name">A<br>%(score_you)s</span><span class="score-number">12</span></div><div class="score-center"><strong>×5</strong><span>%(score_chain)s</span></div><div class="score-team"><span class="score-number">09</span><span class="score-team-name">B<br>%(score_rival)s</span></div>
+<div class="score-team score-team-a"><span class="score-team-name">%(score_score)s</span><span class="score-number">0012</span></div><div class="score-center"><strong>×5</strong><span>%(score_chain)s</span></div><div class="score-team"><span class="score-number">0012</span><span class="score-team-name">%(score_best)s</span></div>
 </div><ul class="score-notes"><li>%(score_dig)s</li><li>%(score_set)s</li><li>%(score_spike)s</li></ul>
 </div></section>
 <section class="section modes" id="modes" aria-labelledby="modes-title"><div class="wrap">
