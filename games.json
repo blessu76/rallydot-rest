@@ -3,7 +3,7 @@
   "id": "rallydot",
   "foundry": "F-045",
   "name": "Rallydot",
-  "name_ko": "도트 랠리 배구",
+  "name_ko": "랠리닷 배구",
   "provisional_name": false,
   "domain": "rallydot.ipe.rest",
   "genre": "Sports",
@@ -13,7 +13,7 @@
   "effective": "2026-12-12",
   "pages_updated": "2026-12-12",
   "theme_color": "#0F0A23",
-  "asset_version": "20261212c",
+  "asset_version": "20261213a",
   "langs": ["en", "ko", "ja", "zh-Hant", "es", "pt-BR", "fr", "de", "id", "th", "vi", "tr"],
   "main_langs": ["en", "ko"]
 }

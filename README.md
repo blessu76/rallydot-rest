@@ -1,6 +1,6 @@
 # rallydot-rest
 
-Home page for **Rallydot — Pixel Volley Arcade · 도트 랠리 배구**, served at <https://rallydot.ipe.rest>.
+Home page for **Rallydot — Pixel Volley Arcade · 랠리닷 배구**, served at <https://rallydot.ipe.rest>.
 
 A static site built by a Python 3.8+ stdlib-only generator (`scripts/build_site.py`) driven by `games.json`.
 No framework, no build daemon: source in, static HTML out, deployed by GitHub Pages.
