@@ -575,21 +575,23 @@ def build_home(ctx, lang):
         v["journal_content"] = '<div class="journal-empty"><p>%s</p><a class="text-link" href="%s">%s <span aria-hidden="true">→</span></a></div>' % (
             v["journal_empty"], v["journal"], v["journal_all"])
     body = '''%(library)s
-<section class="hero b-hero" aria-labelledby="hero-title"><div class="wrap b-hero-grid"><div class="hero-top">
-<p class="eyebrow">%(hero_kicker)s</p>
-<h1 id="hero-title">RALLY<span>DOT</span></h1>
+<section class="hero b-hero" aria-labelledby="hero-title"><div class="wrap">
+<div class="console console-hero" role="group" aria-label="%(court_aria)s">
+<div class="console-bar"><span class="console-model">RALLYDOT RD-160</span><span><i class="status-led" aria-hidden="true"></i>%(console_power)s</span></div>
+<div class="console-title"><p class="eyebrow">%(hero_kicker)s</p><h1 id="hero-title">%(home_title)s</h1></div>
+<div class="crt hero-crt"><div class="crt-grid">
+<a class="crt-screen" href="%(play)s" aria-label="%(card1_h)s"><span class="screen-label">01 / %(card1_h)s</span><svg viewBox="170 125 940 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></a>
+<a class="crt-screen" href="%(play)s#pro" aria-label="%(card3_h)s"><span class="screen-label">02 / %(card3_h)s</span><svg viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></a>
+</div></div>
+<div class="console-deck"><div class="hero-top">
 <p class="hero-lead">%(hero_lead)s</p>
-<div class="hero-actions"><a class="btn btn-primary" href="#modes">%(modes_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a><a class="btn btn-paper" href="#daily">%(daily_h)s</a></div>
-<div class="store-row" aria-label="%(status_badge)s">
+<div class="hero-actions"><a class="btn btn-primary" href="#modes">%(modes_cta)s <span class="btn-arrow" aria-hidden="true">▶</span></a><a class="btn btn-paper" href="%(play)s#daily">%(daily_h)s</a></div>
+<a class="console-guide" href="%(play)s">%(play_title)s <span aria-hidden="true">→</span></a>
+</div><div class="console-install"><div class="store-row" aria-label="%(status_badge)s">
 <a class="store-btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h8v2h3v4h2v8h-3v4h-4v-2h-4v2H6v-4H3V9h2V5h3zm0 5v3H6v5h3v2h6v-2h3v-5h-2V8h-2v5h-4V8z"/></svg><span><small>%(status_badge)s · App Store</small><strong>iOS</strong></span></a>
 <a class="store-btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4l13 9-13 9H4z"/><path fill="#F9EC29" d="M8 6v12l8-6z"/></svg><span><small>%(status_badge)s · Google Play</small><strong>Android</strong></span></a>
-</div></div>
-<div class="console" role="group" aria-label="%(court_aria)s">
-<div class="console-bar"><span>RALLYDOT RD-160</span><span><i class="status-led" aria-hidden="true"></i>%(console_power)s</span></div>
-<div class="crt"><div class="crt-grid">
-<div class="crt-screen"><span class="screen-label">01 / %(card1_h)s</span><svg viewBox="170 125 940 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div>
-<div class="crt-screen"><span class="screen-label">02 / %(card3_h)s</span><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div>
-</div></div><div class="console-controls"><span class="dpad" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>%(console_select)s</span><span class="console-buttons" aria-hidden="true"><i></i><i></i></span></div>
+</div></div></div>
+<div class="console-controls"><span class="dpad" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>%(console_select)s</span><span class="console-buttons" aria-hidden="true"><i></i><i></i></span></div>
 </div></div></section>
 <section class="section score-section" aria-labelledby="score-title"><div class="wrap">
 <div class="section-head"><div><p class="section-kicker">01 / %(section_rally)s</p><h2 id="score-title">%(hero_h1)s</h2></div><p class="section-intro">%(card1_p)s</p></div>
@@ -600,8 +602,8 @@ def build_home(ctx, lang):
 <section class="section modes" id="modes" aria-labelledby="modes-title"><div class="wrap">
 <div class="section-head"><div><p class="section-kicker">02 / %(section_courts)s</p><h2 id="modes-title">%(modes_h)s</h2></div><p class="section-intro">%(modes_intro)s</p></div>
 <div class="mode-grid">
-<article class="mode-card"><div class="mode-art"><svg viewBox="160 125 960 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></div><div class="mode-copy"><span class="mode-number">01 / %(card1_h)s</span><h3>%(card1_h)s <small>%(mode_side_price)s</small></h3><p>%(card1_p)s</p><span class="mode-tag">%(mode_side_tag)s</span></div></article>
-<article class="mode-card"><div class="mode-art"><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></div><div class="mode-copy"><span class="mode-number">02 / %(card3_h)s</span><h3>%(card3_h)s <small>$1.99</small></h3><p>%(card3_p)s</p><span class="mode-tag">%(mode_pro_tag)s</span></div></article>
+<article class="mode-card"><div class="crt mode-console"><a class="crt-screen" href="%(play)s" aria-label="%(card1_h)s"><span class="screen-label">01 / %(card1_h)s</span><svg viewBox="160 125 960 390" role="img" aria-label="%(card1_p)s"><use href="#beach-court"/></svg></a></div><div class="mode-copy"><span class="mode-number">01 / %(card1_h)s</span><h3>%(card1_h)s <small>%(mode_side_price)s</small></h3><p>%(card1_p)s</p><span class="mode-tag">%(mode_side_tag)s</span></div></article>
+<article class="mode-card"><div class="crt mode-console"><a class="crt-screen" href="%(play)s#pro" aria-label="%(card3_h)s"><span class="screen-label">02 / %(card3_h)s</span><svg viewBox="0 0 480 280" role="img" aria-label="%(card3_p)s"><use href="#pro-court"/></svg></a></div><div class="mode-copy"><span class="mode-number">02 / %(card3_h)s</span><h3>%(card3_h)s <small>$1.99</small></h3><p>%(card3_p)s</p><span class="mode-tag">%(mode_pro_tag)s</span></div></article>
 </div></div></section>
 <section class="section features" aria-labelledby="features-title"><div class="wrap"><div class="section-head"><div><p class="section-kicker">03 / %(section_dots)s</p><h2 id="features-title">%(facts_h)s</h2></div></div>
 <div class="feature-grid">

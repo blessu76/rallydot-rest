@@ -307,3 +307,73 @@ main.wrap .ai-note a{color:var(--gold-400)}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}.brand{font-size:16px}.bar{padding-top:10px}.nav{gap:0 8px;padding-top:2px}.nav a,.nav .nav-play{padding:6px 8px;font-size:13px}.nav .nav-play{margin-left:0}.ipe-lang__select,.ipe-lang select{max-width:112px}.b-hero{padding:36px 0}.b-hero h1{font-size:42px}.b-hero .hero-lead{font-size:16px}.eyebrow{font-size:12px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{width:100%}.store-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.store-btn{padding:7px 9px;gap:7px}.store-btn svg{width:22px;height:22px}.store-btn strong{font-size:15px}.console{padding:10px;box-shadow:6px 6px 0 var(--gold-700)}.console-bar{font-size:9px;gap:10px}.crt{border-width:3px}.crt-grid{grid-template-columns:1fr}.crt-screen+.crt-screen{border-left:0;border-top:3px solid var(--ink-800)}.screen-label{left:6px;top:6px;padding:4px 5px;font-size:8px}.console-controls{gap:10px;padding:14px 0 0;font-size:8px}.console-controls>span:nth-child(2){text-align:center}.home-main .section{padding:52px 0}.home-main h2{font-size:2rem;letter-spacing:-1px}.section-head{display:block;margin-bottom:24px}.section-intro{margin-top:14px}.scoreboard{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;padding:20px 12px;box-shadow:5px 5px 0 var(--gold-700)}.score-team{flex-direction:column;gap:8px}.score-team-b{flex-direction:column-reverse}.score-number{font-size:48px}.score-team-name{font-size:11px}.score-center{padding:0 10px}.score-center strong{font-size:20px}.score-center span{font-size:11px}.score-notes{flex-direction:column;gap:12px;text-align:center;font-size:10px}.mode-grid{grid-template-columns:1fr}.mode-copy{padding:22px}.mode-copy h3{font-size:24px}.feature-card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 20px;padding:24px}.feature-icon{grid-row:span 2;margin:0}.feature-card p{grid-column:2}.daily-copy{padding:28px}.daily-stats{gap:16px}.daily-stats span{padding-right:16px}.daily-stats b{font-size:22px}.daily-visual{min-height:220px;padding:24px}.pro-card{padding:30px 24px;box-shadow:6px 6px 0 var(--gold-700)}.pro-card:before{right:16px;top:12px}.pro-list{display:grid}.pro .btn-gold{width:100%;font-size:15px}.price{font-size:36px}.journal-head{margin-bottom:24px}.home-main .post-card .body{padding:18px}.footer-top{display:block}.footer-meta{text-align:left;margin-top:22px}.site-footer .foot-links{justify-content:flex-start}.foot-langs{gap:0 14px}main.wrap{padding-top:32px;padding-bottom:56px}main.wrap .prose{padding:20px;box-shadow:5px 5px 0 var(--gold-700)}main.wrap h1{font-size:2rem}main.wrap .prose h1{font-size:2rem}.feature-card h3{font-size:20px}}
 @media(max-width:360px){.brand{font-size:14px;gap:8px}.brand-mark{width:26px;height:26px}.bar{gap:4px 8px}.ipe-lang__select,.ipe-lang select{max-width:104px;padding-inline:5px}.store-btn{padding-inline:7px;gap:5px}.store-btn svg{width:20px;height:20px}.store-btn strong{font-size:14px}.store-btn small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.ball-flight{offset-distance:52%!important}.wave{transform:none!important}}
+
+.b-hero{padding:36px 0 48px}
+.console-hero{width:100%;max-width:none;margin:0;padding:20px 22px 18px;background:var(--ink-600);color:var(--paper);border:4px solid var(--gold-700);box-shadow:10px 10px 0 #000}
+.console-hero .console-bar{flex-wrap:wrap;align-items:center;padding:0 0 14px;color:var(--sky-200);border-bottom:2px solid var(--ink-900);font-size:11px}
+.console-model{color:var(--ball);letter-spacing:1px}
+.console-hero .status-led{background:var(--sea-shallow);border-color:var(--ink-900);box-shadow:0 0 0 2px var(--ink-900)}
+.console-title{padding:20px 4px 18px}
+.console-title .eyebrow{margin-bottom:10px;color:var(--sky-200);letter-spacing:1px}
+.console-hero h1,.b-hero .console-hero h1{margin:0;color:var(--paper);font:900 clamp(2rem,6.4vw,4.8rem)/1.05 var(--font-display);letter-spacing:-.055em;text-shadow:4px 4px 0 var(--red-700);text-transform:uppercase;white-space:normal;overflow-wrap:normal;word-break:keep-all}
+:root[data-theme="light"] .b-hero .console-hero h1,:root[data-theme="light"] .b-hero .console-hero h1 span{color:var(--paper)}
+.hero-crt{border:6px solid var(--ink-900);box-shadow:0 0 0 2px var(--gold-700)}
+.hero-crt .crt-grid{grid-template-columns:minmax(0,1.41fr) minmax(0,1fr);aspect-ratio:4.124}
+.hero-crt .crt-screen{display:block;height:100%;min-height:0;color:var(--paper);background:var(--sky-400);overflow:hidden}
+.hero-crt .crt-screen+.crt-screen{border-left:5px solid var(--ink-900);border-top:0}
+.hero-crt .crt-screen svg{position:absolute;inset:0;width:100%;height:100%}
+.crt-screen:focus-visible{outline-color:var(--ball);outline-offset:-5px;z-index:3}
+.crt-screen:hover .screen-label,.crt-screen:focus-visible .screen-label{background:var(--ball);color:var(--ink-800)}
+.crt-screen .screen-label{max-width:calc(100% - 18px);overflow-wrap:anywhere;white-space:normal}
+.console-deck{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:30px;padding:24px 4px 20px}
+.console-deck .hero-top,.b-hero .console-deck .hero-top{min-width:0;text-align:left}
+.b-hero .console-deck .hero-lead{max-width:650px;margin:0 0 18px;color:var(--paper);font-size:16px;line-height:1.6}
+.console-deck .hero-actions{justify-content:flex-start;margin-bottom:8px}
+.console-guide{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ball);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.console-guide:hover{color:var(--paper)}
+.console-install{min-width:0;padding-left:26px;border-left:2px solid var(--ink-900)}
+.console-install .store-row{display:grid;grid-template-columns:1fr;gap:10px}
+.console-install .store-btn{width:100%;background:var(--ink-800);border-color:var(--ink-900);color:var(--paper)}
+.store-btn small{color:var(--sky-200);overflow-wrap:anywhere}
+.store-btn:hover{border-color:var(--ball)}
+.console-hero .console-controls{margin:0 -4px;padding:16px 4px 0;color:var(--sky-200);border-top:2px solid var(--ink-900)}
+.console-hero .dpad i{background:var(--ink-900)}
+.console-hero .console-buttons i{background:var(--ball);border-color:var(--ink-900)}
+.console-hero .console-buttons i+i{background:var(--sea-shallow)}
+.mode-console.crt{border:0;border-bottom:3px solid var(--gold-700);background:var(--ink-900)}
+.mode-console .crt-screen{display:block;color:var(--paper)}
+.mode-console .crt-screen .screen-label{z-index:2}
+.mode-console .ball-flight{animation:none;offset-distance:58%}
+@media(max-width:900px){
+.console-deck{grid-template-columns:1fr;gap:16px}
+.console-install{padding:18px 0 0;border-left:0;border-top:2px solid var(--ink-900)}
+.console-install .store-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.b-hero{padding:20px 0 32px}
+.console-hero{padding:12px;border-width:3px;box-shadow:6px 6px 0 #000}
+.console-hero .console-bar{padding-bottom:11px;font-size:9px}
+.console-title{padding:16px 2px 14px}
+.console-title .eyebrow{margin-bottom:8px;font-size:10px}
+.console-hero h1,.b-hero .console-hero h1{font-size:clamp(1.8rem,9vw,2.5rem);text-shadow:3px 3px 0 var(--red-700)}
+.hero-crt{border-width:4px}
+.hero-crt .crt-grid{grid-template-columns:1fr;aspect-ratio:auto}
+.hero-crt .crt-screen{height:auto;min-height:0}
+.hero-crt .crt-screen+.crt-screen{border-left:0;border-top:4px solid var(--ink-900)}
+.hero-crt .crt-screen svg{position:static;width:100%;height:auto}
+.console-deck{padding:18px 2px 14px}
+.console-deck .hero-actions{flex-direction:column;align-items:stretch}
+.console-deck .hero-actions .btn{width:100%}
+.console-install{padding-top:14px}
+.console-install .store-row{gap:8px}
+.console-install .store-btn{padding:8px;gap:6px}
+.console-install .store-btn svg{width:20px;height:20px}
+.console-install .store-btn small{font-size:9px}
+.console-install .store-btn strong{font-size:14px}
+.crt-screen .screen-label{max-width:calc(100% - 12px)}
+}
+@media(max-width:360px){
+.console-hero{padding:10px}
+.console-install .store-btn{padding-inline:6px;gap:5px}
+.console-install .store-btn small{font-size:8px}
+}
