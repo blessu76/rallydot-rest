@@ -329,6 +329,7 @@ main.wrap .ai-note a{color:var(--gold-400)}
 .console-deck .hero-top,.b-hero .console-deck .hero-top{min-width:0;text-align:left}
 .b-hero .console-deck .hero-lead{max-width:650px;margin:0 0 18px;color:var(--paper);font-size:16px;line-height:1.6}
 .console-deck .hero-actions{justify-content:flex-start;margin-bottom:8px}
+.console-deck .btn-paper,.console-deck .btn-paper:hover,.console-deck .btn-paper:focus-visible{color:var(--paper);border-color:var(--paper)}
 .console-guide{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ball);font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .console-guide:hover{color:var(--paper)}
 .console-install{min-width:0;padding-left:26px;border-left:2px solid var(--ink-900)}
