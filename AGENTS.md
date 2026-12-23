@@ -49,7 +49,10 @@ Generated output — never edit by hand: `index.html`, `/<lang>/…`, `play/`, `
 - `games.json` is the single source of truth. Change a name, domain, language list, theme
   colour or asset version there, never in code or in generated HTML.
 - A content change is made in `content/` and then **rebuilt** — the committed output must
-  match `python3 scripts/build_site.py` byte for byte (the gate enforces this).
+  match `python3 scripts/build_site.py` byte for byte (the gate enforces this). The gate's
+  diff skips `assets/`: those files are hand-written (`site.css`, `site.js`, SVGs, PNGs) and
+  `assets/ipe-lang.js` is a fixed copy of the pinned kit, so they are covered by the kit pin
+  step rather than by the rebuild diff. `llms.txt` and `robots.txt` are compared on their own.
 - After editing `assets/site.css` or `assets/site.js`, bump `asset_version` in
   `games.json` (it is the `?v=` cache-busting query).
 - Every i18n file must define the same `KEYS`; a new key in `en` needs the key in the other

@@ -46,6 +46,9 @@ python3 scripts/build_site.py --check
 
 # 2) build the site into the repo root (or a scratch folder)
 python3 scripts/build_site.py
+# --root builds into a *repo-shaped* copy: the target must itself contain games.json,
+# content/ and assets/ (e.g. `rsync -a --exclude=.git ./ /tmp/rallydot-build/` first);
+# --root is how the gate writes a throwaway copy — use it when you must not touch the repo root.
 python3 scripts/build_site.py --root /tmp/rallydot-build
 
 # 3) preview locally (any static server works)
@@ -119,7 +122,12 @@ Inside the gate:
 2. `build_site.py --check` — validates sources only (with `--all-langs`, `--require-all`).
 3. `python3 -m unittest discover -s tests -q` — the unit suite.
 4. Up-to-date build — the generator writes into a temp copy and the committed output must
-   match byte for byte (a stale `index.html` / `sitemap.xml` fails here).
+   match byte for byte (a stale `index.html` / `sitemap.xml` fails here). The diff skips
+   `assets/` (plus `content/`, `scripts/`, `tests/`, `docs/`, `ops/`, `.github/`, `*.md`,
+   `CNAME`, `.nojekyll`): `assets/` holds hand-written `site.css` / `site.js` / SVGs / PNGs
+   that the build does not regenerate, and `assets/ipe-lang.js` is a copy of the pinned kit,
+   so the kit pin step covers it instead. Only `llms.txt` and `robots.txt` are compared
+   individually.
 5. `scripts/check_sitemap.py` — sitemap validity, on-domain URLs, files on disk, `hreflang`
    reciprocity, and no future `<lastmod>`.
 
