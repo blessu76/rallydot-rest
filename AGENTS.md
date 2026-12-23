@@ -17,7 +17,7 @@ bash scripts/check.sh                       # the green gate — must print GREE
 bash scripts/check.sh --all-langs           # the gate plus every-language completeness
 python3 -m unittest discover -s tests -q    # just the unit tests
 python3 scripts/check_sitemap.py            # just the sitemap check (add --live after deploy)
-python3 scripts/indexnow.py --today         # notify IndexNow — only after a publish
+python3 scripts/indexnow.py --today         # notify IndexNow — only after a publish, and ask first (outbound)
 ```
 
 ## 코드 지도 (Code map)
@@ -61,8 +61,18 @@ Generated output — never edit by hand: `index.html`, `/<lang>/…`, `play/`, `
 - Journal posts are en + ko only, as `<slug>.en.md` + `<slug>.ko.md`. `published` is
   `YYYY-MM-DDTHH:MM+09:00` (KST); a future-dated post is validated but not written.
 - `CNAME` must always equal the domain in `games.json`.
-- Keep the docs describing the site in the foundry, not in this repo.
+- Keep the docs describing the site in the foundry, not in this repo — the web source of
+  truth is `~/Developer/_ipe/foundry/F-045_rallydot/web/`.
 - Before committing: `bash scripts/check.sh` must print `GREEN`.
+- **Group-branch integration and `push` happen only when explicitly instructed.** Agents and
+  helpers do not merge a group branch or push on their own; the owner ships.
+- **Before any push, `git diff --stat` must show 0 deleted files.** A push that silently
+  drops files is a failure to fix, not to work around.
+- **A push to `main` starts the GitHub Actions deploy** — it is the release action, not an
+  ordinary save.
+- **If the change is a UI change** (layout or styles), render the affected pages with
+  Playwright at **320, 375, 768 and 1280 px** and confirm them *before* pushing — the gate
+  checks content and a stale build, not how the page renders.
 
 ## 하지 말 것 (Don't)
 
@@ -87,13 +97,17 @@ Generated output — never edit by hand: `index.html`, `/<lang>/…`, `play/`, `
 - `bash scripts/check.sh` prints `GREEN` (and `bash scripts/check.sh --all-langs` if the
   change touches languages or completeness).
 - The regenerated output is committed with the source change that caused it.
-- No generated file was edited by hand, and no deleted file is left behind.
+- No generated file was edited by hand, and `git diff --stat` shows 0 deleted files.
+- If the change is a UI change, the pages were render-checked with Playwright at 320, 375,
+  768 and 1280 px before the push.
 - If you published, `python3 scripts/check_sitemap.py --live` passes afterwards.
 
 ## 브랜치·커밋
 
-- Work happens on a feature branch; the default line lives on `main` (GitHub Pages builds
-  from `main` on push). Do not force-push shared history.
+- Work happens on a feature branch; the default line lives on `main`, and a push to `main`
+  is what starts the GitHub Pages deploy (the deploy job copies the committed output, it does
+  not rebuild). Do not force-push shared history.
+- Group-branch integration and `push` happen only when explicitly instructed.
 - Keep a commit to one idea; write the message in the imperative ("fix:", "design:", "docs:"),
   matching the existing log.
 - Commit the source change and the regenerated output together, so the tree stays green.

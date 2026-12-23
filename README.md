@@ -25,8 +25,11 @@ The site is written in Python and driven by data, with no framework and no build
   journal posts written as `en` + `ko` pairs.
 - `scripts/build_site.py` reads those sources and writes the static output into the repo
   root: the English site at `/`, every other language under `/<lang>/`.
-- GitHub Pages serves the committed output; `.github/workflows/deploy.yml` rebuilds and
-  publishes on every push to `main`.
+- GitHub Pages serves the committed output; `.github/workflows/deploy.yml` publishes on every
+  push to `main`. The gate only ever builds a **throwaway copy** to compare against the
+  committed output, while the deploy job **copies the committed output** as-is — so what ships
+  is exactly what is committed, and the source edit and its regenerated output must be
+  committed together.
 
 Everything under the generated URLs (`index.html`, `/<lang>/…`, `privacy/`, `terms/`,
 `contact/`, `play/`, `journal/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt`,
@@ -44,12 +47,15 @@ python3 scripts/kit_lock.py sync --kit ~/Developer/ipe_web_kit
 # 1) validate the sources without writing anything
 python3 scripts/build_site.py --check
 
-# 2) build the site into the repo root (or a scratch folder)
+# 2) build the site into the repo root
 python3 scripts/build_site.py
-# --root builds into a *repo-shaped* copy: the target must itself contain games.json,
-# content/ and assets/ (e.g. `rsync -a --exclude=.git ./ /tmp/rallydot-build/` first);
-# --root is how the gate writes a throwaway copy — use it when you must not touch the repo root.
-python3 scripts/build_site.py --root /tmp/rallydot-build
+
+# ...or into a throwaway *repo-shaped* copy — the way the gate does it, so the repo root
+# is left untouched. --root reads the sources from the target, so the target must contain
+# games.json, content/ and assets/ first: an empty folder fails the language-completeness
+# check. Copy the repo there first, then build into it (this mirrors scripts/check.sh).
+tmp="$(mktemp -d)"; rsync -a --exclude='.git' ./ "$tmp/"
+python3 scripts/build_site.py --root "$tmp"   # writes the generated site into "$tmp"
 
 # 3) preview locally (any static server works)
 python3 -m http.server 8000     # open http://localhost:8000/
@@ -121,8 +127,11 @@ Inside the gate:
    the locked kit.
 2. `build_site.py --check` — validates sources only (with `--all-langs`, `--require-all`).
 3. `python3 -m unittest discover -s tests -q` — the unit suite.
-4. Up-to-date build — the generator writes into a temp copy and the committed output must
-   match byte for byte (a stale `index.html` / `sitemap.xml` fails here). The diff skips
+4. Up-to-date build — the gate `rsync`s the repo into a temp copy and runs
+   `build_site.py --root <that copy>` there, then the committed output must match byte for
+   byte (a stale `index.html` / `sitemap.xml` fails here). So the **check** path builds a
+   throwaway copy, while **release** copies the committed output as-is (see 「빌드·배포」).
+   The diff skips
    `assets/` (plus `content/`, `scripts/`, `tests/`, `docs/`, `ops/`, `.github/`, `*.md`,
    `CNAME`, `.nojekyll`): `assets/` holds hand-written `site.css` / `site.js` / SVGs / PNGs
    that the build does not regenerate, and `assets/ipe-lang.js` is a copy of the pinned kit,
@@ -141,19 +150,38 @@ it after the site is published, not in the gate.
 
 Deploy is automated and the gate is mandatory.
 
+- **One branch line, and main is what deploys.** Work lands on a feature branch; a room's
+  work is gathered on its group branch and only integrated upward when the owner says so.
+  Agents and helpers **do not merge a group branch or push on their own** — group-branch
+  integration and `push` happen only when explicitly instructed. The default line lives on
+  `main`, and **a push to `main` is what starts the GitHub Actions deploy**, so treat it as
+  the release action, not as an ordinary save.
+- **Before any push, prove nothing was deleted:**
+  `git diff --stat` (with the target branch) must show a deleted-file count of 0. A push that
+  silently drops files is treated as a failure to fix, not to work around.
+- **UI changes are verified before deploy.** If a change touches layout or styles
+  (`assets/site.css`, `assets/site.js`, generated HTML), render the affected pages with
+  Playwright at **320, 375, 768 and 1280 px** and confirm they look right *before* pushing —
+  the gate checks content and a stale build, not how the page actually renders.
 - `.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch). The
   `check` job installs the private kit through `.github/actions/ipe-web-kit` and runs
-  `bash scripts/check.sh`. Only if that is green does the `deploy` job assemble the site
-  (repo root minus `content/`, `scripts/`, `tests/`, `vendor/`, `games.json` and `*.md`) and
-  publish it to GitHub Pages.
+  `bash scripts/check.sh` (which builds a throwaway copy; see 「테스트·품질」). Only if that is
+  green does the `deploy` job **copy the committed output** — repo root minus `content/`,
+  `scripts/`, `tests/`, `vendor/`, `games.json` and `*.md` — and publish it to GitHub Pages.
+  The deploy job does not rebuild; it ships exactly what is committed, so the committed
+  output must already be the generator's output.
 - **`CNAME` must equal the domain in `games.json`** — `make_ctx()` fails the build otherwise.
   Today both are `rallydot.ipe.rest`.
 - Bumping `asset_version` in `games.json` changes the `?v=` cache-busting query on
   `assets/site.css` and `assets/site.js`; bump it whenever those files change.
-- After a publish, `python3 scripts/indexnow.py --today` (or explicit URLs) notifies IndexNow.
+- **IndexNow is an outbound network call and needs approval.** After a publish,
+  `python3 scripts/indexnow.py --today` (or explicit URLs) notifies IndexNow (Bing, Naver,
+  Yandex) — confirm before running it, since it sends data to a third party. It also requires
+  the repo-root `<32 hex>.txt` key file to already be live (see 「설정·비밀」).
 
-Local release of a small edit is therefore: `bash scripts/check.sh` → commit source +
-regenerated output → push to `main`.
+Local release of a small edit is therefore: `bash scripts/check.sh` → (UI change? render-check
+at 320/375/768/1280 px) → `git diff --stat` shows 0 deletions → commit source + regenerated
+output → push to `main` (which triggers deploy) → after publish, `python3 scripts/check_sitemap.py --live`.
 
 ## 설정·비밀 (Config)
 
@@ -169,7 +197,8 @@ No `.env` and no runtime configuration file.
   kit source is never committed — only `vendor/ipe_web_kit.lock` (tag + commit + manifest
   hash) is.
 - The IndexNow key is a public file: a repo-root `<32 hex>.txt` whose single line is the key
-  (not a secret; see `scripts/indexnow.py`).
+  (not a secret; see `scripts/indexnow.py`). It must be present and live before `indexnow.py`
+  can run; notifying IndexNow is an outbound network call, so ask before sending.
 
 ## 다국어·에셋 (i18n & assets)
 
