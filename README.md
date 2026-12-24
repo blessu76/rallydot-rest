@@ -134,8 +134,10 @@ Inside the gate:
    The diff skips
    `assets/` (plus `content/`, `scripts/`, `tests/`, `docs/`, `ops/`, `.github/`, `*.md`,
    `CNAME`, `.nojekyll`): `assets/` holds hand-written `site.css` / `site.js` / SVGs / PNGs
-   that the build does not regenerate, and `assets/ipe-lang.js` is a copy of the pinned kit,
-   so the kit pin step covers it instead. Only `llms.txt` and `robots.txt` are compared
+   that the build does not regenerate, and the `assets/ipe-lang.js` output copy is left out
+   of the comparison too, so what step 1 validates is the installed kit source under
+   `vendor/ipe_web_kit/` — its files decided by `vendor/ipe_web_kit/MANIFEST.sha256`
+   (`kit_lock.py` → `vendor.py verify`). Only `llms.txt` and `robots.txt` are compared
    individually.
 5. `scripts/check_sitemap.py` — sitemap validity, on-domain URLs, files on disk, `hreflang`
    reciprocity, and no future `<lastmod>`.
@@ -143,8 +145,8 @@ Inside the gate:
 The unit suite in `tests/` covers the generator (`tests/test_build_site.py`), the sitemap
 checker (`tests/test_check_sitemap.py`) and the kit pin (`tests/test_kit_lock.py`).
 
-`scripts/check_sitemap.py --live` additionally fetches every URL and requires HTTP 200 — run
-it after the site is published, not in the gate.
+`python3 scripts/check_sitemap.py --live` additionally fetches every URL and requires HTTP 200 —
+run it after the site is published, not in the gate.
 
 ## 빌드·배포 (Build & release)
 
@@ -249,5 +251,6 @@ entry point and begins with `@AGENTS.md`.
 
 In short: read `games.json` and the relevant `scripts/` / `content/` files before changing
 anything, never hand-edit generated output (rebuild instead), never edit the vendored
-`ipe_web_kit`, keep docs describing the site in the foundry rather than this repo, and run
-`bash scripts/check.sh` (it must print `GREEN`) before committing.
+`ipe_web_kit`, keep docs describing the site in the foundry rather than this repo
+(`~/Developer/_ipe/foundry/F-045_rallydot/web/`), and run `bash scripts/check.sh` (it must
+print `GREEN`) before committing.
