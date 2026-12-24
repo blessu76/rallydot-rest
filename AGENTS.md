@@ -21,8 +21,8 @@ python3 scripts/indexnow.py --today         # notify IndexNow — only after a p
 ```
 
 The key is a repo-root file named `<32 hex>.txt` whose single line is the key itself (public,
-not a secret; no key value is written down anywhere). The file must be committed, published
-and live on the site before `scripts/indexnow.py` can run (see 「규칙」).
+not a secret). Keep the key value out of documentation. Commit and publish the key file before
+submitting URLs to IndexNow; `--dry-run` only reads the local file (see 「규칙」).
 
 ## 코드 지도 (Code map)
 
@@ -67,9 +67,10 @@ Generated output — never edit by hand: `index.html`, `/<lang>/…`, `play/`, `
 - Journal posts are en + ko only, as `<slug>.en.md` + `<slug>.ko.md`. `published` is
   `YYYY-MM-DDTHH:MM+09:00` (KST); a future-dated post is validated but not written.
 - `CNAME` must always equal the domain in `games.json`.
-- IndexNow needs the repo-root key file (`<32 hex>.txt`) to be present and live: the file
-  must be committed, published, and reachable on the site before `scripts/indexnow.py` runs.
-  The key value is never written into docs (see 「명령」).
+- IndexNow: `scripts/indexnow.py` reads the repo-root key file (`<32 hex>.txt`) locally.
+  Commit and publish the key file before submitting URLs to IndexNow — a real submission
+  gets HTTP 403 until the file is reachable on the site. Keep the key value out of
+  documentation (see 「명령」).
 - Keep the docs describing the site in the foundry, not in this repo — the web source of
   truth is `~/Developer/_ipe/foundry/F-045_rallydot/web/`.
 - Before committing: `bash scripts/check.sh` must print `GREEN`.

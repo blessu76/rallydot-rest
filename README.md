@@ -199,8 +199,9 @@ No `.env` and no runtime configuration file.
   kit source is never committed — only `vendor/ipe_web_kit.lock` (tag + commit + manifest
   hash) is.
 - The IndexNow key is a public file: a repo-root `<32 hex>.txt` whose single line is the key
-  (not a secret; see `scripts/indexnow.py`). It must be present and live before `indexnow.py`
-  can run; notifying IndexNow is an outbound network call, so ask before sending.
+  (not a secret; see `scripts/indexnow.py`). Keep the key value out of documentation. Commit
+  and publish the key file before submitting URLs to IndexNow; notifying IndexNow is an
+  outbound network call, so ask before sending.
 
 ## 다국어·에셋 (i18n & assets)
 
