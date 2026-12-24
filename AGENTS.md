@@ -20,6 +20,10 @@ python3 scripts/check_sitemap.py            # just the sitemap check (add --live
 python3 scripts/indexnow.py --today         # notify IndexNow — only after a publish, and ask first (outbound)
 ```
 
+The key is a repo-root file named `<32 hex>.txt` whose single line is the key itself (public,
+not a secret; no key value is written down anywhere). The file must be committed, published
+and live on the site before `scripts/indexnow.py` can run (see 「규칙」).
+
 ## 코드 지도 (Code map)
 
 | Path | What |
@@ -51,8 +55,10 @@ Generated output — never edit by hand: `index.html`, `/<lang>/…`, `play/`, `
 - A content change is made in `content/` and then **rebuilt** — the committed output must
   match `python3 scripts/build_site.py` byte for byte (the gate enforces this). The gate's
   diff skips `assets/`: those files are hand-written (`site.css`, `site.js`, SVGs, PNGs) and
-  `assets/ipe-lang.js` is a fixed copy of the pinned kit, so they are covered by the kit pin
-  step rather than by the rebuild diff. `llms.txt` and `robots.txt` are compared on their own.
+  the generated `assets/ipe-lang.js` output copy is left out of the comparison too, so what
+  the kit pin step verifies is the installed kit source under `vendor/ipe_web_kit/` (its
+  files decided by `vendor/ipe_web_kit/MANIFEST.sha256`), not the deployed `assets/ipe-lang.js`.
+  `llms.txt` and `robots.txt` are compared on their own.
 - After editing `assets/site.css` or `assets/site.js`, bump `asset_version` in
   `games.json` (it is the `?v=` cache-busting query).
 - Every i18n file must define the same `KEYS`; a new key in `en` needs the key in the other
@@ -61,6 +67,9 @@ Generated output — never edit by hand: `index.html`, `/<lang>/…`, `play/`, `
 - Journal posts are en + ko only, as `<slug>.en.md` + `<slug>.ko.md`. `published` is
   `YYYY-MM-DDTHH:MM+09:00` (KST); a future-dated post is validated but not written.
 - `CNAME` must always equal the domain in `games.json`.
+- IndexNow needs the repo-root key file (`<32 hex>.txt`) to be present and live: the file
+  must be committed, published, and reachable on the site before `scripts/indexnow.py` runs.
+  The key value is never written into docs (see 「명령」).
 - Keep the docs describing the site in the foundry, not in this repo — the web source of
   truth is `~/Developer/_ipe/foundry/F-045_rallydot/web/`.
 - Before committing: `bash scripts/check.sh` must print `GREEN`.
